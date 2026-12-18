@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>发展汉语·中级写作 (I &amp; II) · Bài 1–30</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --text: #0f172a;
+      --red: #dc2626; --red-soft: #fef2f2; --blue: #1d4ed8; --blue-soft: #eff6ff;
+      --green: #15803d; --green-soft: #f0fdf4; --yellow: #fef9c3; --amber: #fffbeb;
+      --sidebar-w: 295px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+
+    /* Mandatory typography standards */
+    .zh { font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-size: 20pt; font-weight: 400; line-height: 1.75; color: var(--red); }
+    .py { font-size: 16pt; font-style: italic; font-weight: 400; line-height: 1.6; color: var(--blue); }
+    .vi { font-size: 14pt; font-weight: 400; line-height: 1.6; color: #0f172a; }
+    .ans-yellow { background: var(--yellow); border: 1px solid #facc15; border-radius: 10px; padding: 10px 14px; color: #0f172a; }
+
+    .sidebar { width: var(--sidebar-w); background: #fff; border-right: 1px solid var(--border); position: fixed; inset: 0 auto 0 0; display: flex; flex-direction: column; z-index: 40; }
+    .sidebar-header { padding: 18px; background: linear-gradient(135deg, #991b1b, #dc2626); color: #fff; }
+    .sidebar-header h1 { font-size: 17px; font-weight: 700; }
+    .sidebar-header p { font-size: 12px; opacity: 0.92; margin-top: 3px; }
+    .sidebar-nav { padding: 10px; flex: 1; overflow-y: auto; }
+    .nav-grp { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #64748b; padding: 10px 10px 4px; }
+    .lesson-btn { width: 100%; text-align: left; border: 1px solid transparent; background: transparent; padding: 8px 10px; border-radius: 9px; cursor: pointer; font-size: 13.5px; color: #334155; margin-bottom: 3px; }
+    .lesson-btn:hover { background: #f1f5f9; }
+    .lesson-btn.active { background: var(--red-soft); border-color: #fecaca; color: var(--red); font-weight: 700; }
+
+    .main { margin-left: var(--sidebar-w); flex: 1; padding: 22px 30px 60px; max-width: 1180px; }
+    .top-hud { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px 18px; margin-bottom: 16px; position: sticky; top: 10px; z-index: 20; }
+    .hud-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pill { padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; border: 1px solid var(--border); background: #f8fafc; }
+    .btn { padding: 7px 13px; border-radius: 9px; border: 1px solid var(--border); background: #fff; cursor: pointer; font-size: 13px; font-weight: 600; color: #334155; }
+    .btn.on { background: var(--blue-soft); border-color: #93c5fd; color: var(--blue); }
+    .btn-red { background: var(--red); color: #fff; border-color: var(--red); }
+
+    .hero { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px 24px; margin-bottom: 16px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; background: #e2e8f0; padding: 6px; border-radius: 12px; margin-bottom: 16px; }
+    .tab-btn { flex: 1; min-width: 120px; padding: 9px 10px; border: none; border-radius: 8px; background: transparent; font-weight: 700; font-size: 13.5px; cursor: pointer; color: #334155; }
+    .tab-btn.active { background: #fff; color: var(--red); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; margin-bottom: 14px; }
+
+    .hide-py .py { display: none; }
+    .hide-vi .vi { display: none; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: middle; }
+    th { background: #f1f5f9; font-size: 13px; }
+
+    /* Bestflash 3D red card */
+    .bf-wrap { max-width: 660px; margin: 12px auto; }
+    .bf-scene { perspective: 1200px; height: 330px; cursor: pointer; margin: 12px 0; }
+    .bf-card { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.55s ease; }
+    .bf-card.flipped { transform: rotateY(180deg); }
+    .bf-face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 20px; border: 2px solid #fecaca; background: linear-gradient(160deg, #fff 0%, #fef2f2 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 22px; text-align: center; }
+    .bf-back { transform: rotateY(180deg); background: linear-gradient(160deg, #fff 0%, #fffbeb 100%); justify-content: space-between; }
+
+    .match-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-top: 10px; }
+    .match-btn { padding: 12px; border: 2px solid var(--border); border-radius: 12px; background: #fff; cursor: pointer; min-height: 74px; }
+    .match-btn.sel { border-color: var(--blue); background: var(--blue-soft); }
+    .match-btn.ok { border-color: var(--green); background: var(--green-soft); }
+    .match-btn.bad { border-color: var(--red); background: var(--red-soft); }
+    .essay-ta { width: 100%; min-height: 180px; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px; font-family: 'Noto Sans SC', sans-serif; font-size: 16pt; color: var(--red); }
+
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h1>发展汉语 · 中级写作</h1>
+      <p>Đồng bộ 30 bài (I &amp; II) · Bài 1–10 chi tiết</p>
+    </div>
+    <div class="sidebar-nav" id="navList"></div>
+  </aside>
+
+  <main class="main" id="appRoot">
+    <div class="top-hud">
+      <div class="hud-pills">
+        <span class="pill" id="hudScore">🏆 0 điểm</span>
+        <span class="pill" id="hudStreak">🔥 0 streak</span>
+        <select id="voiceSel" class="btn"><option value="">Giọng chuẩn 普通话</option></select>
+      </div>
+      <div class="hud-pills">
+        <button class="btn on" id="btnPy" onclick="toggleLayer('py')">👁 Pinyin</button>
+        <button class="btn on" id="btnVi" onclick="toggleLayer('vi')">👁 Dịch nghĩa</button>
+        <button class="btn btn-red" onclick="readFullEssay()">▶️ Đọc cả bài</button>
+        <button class="btn" onclick="stopSpeech()">⏹ Dừng</button>
+      </div>
+    </div>
+
+    <div class="hero" id="hero"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-t="p1">1. Bài khóa</button>
+      <button class="tab-btn" data-t="p2">2. Từ vựng HSK 4+</button>
+      <button class="tab-btn" data-t="p3">3. Phân tích &amp; Ngữ pháp</button>
+      <button class="tab-btn" data-t="p4">4. Thực hành viết</button>
+      <button class="tab-btn" data-t="p5">5. Bài văn mẫu</button>
+      <button class="tab-btn" data-t="p6">6. Game Ôn Luyện</button>
+      <button class="tab-btn" data-t="p7">7. Luyện viết</button>
+    </div>
+
+    <section class="panel active" id="p1"></section>
+    <section class="panel" id="p2"></section>
+    <section class="panel" id="p3"></section>
+    <section class="panel" id="p4"></section>
+    <section class="panel" id="p5"></section>
+    <section class="panel" id="p6"></section>
+    <section class="panel" id="p7"></section>
+  </main>
+
+<script>
+  const DB = {"v1": {"book": "I", "num": 1, "titleZh": "我的朋友——李明", "titlePy": "Wǒ de péngyou —— Lǐ Míng", "titleVi": "Người bạn của tôi — Lý Minh", "focus": "人物介绍 (300–400字)", "outlineZh": "在《我的朋友——李明》中，“我”是这样介绍李明的：新朋友李明的基本情况 → 来中国的原因与汉语水平 → 兴趣爱好（阅读、摄影） → “我”周末常和李明在一起。", "outlinePy": "Zài “Wǒ de péngyou —— Lǐ Míng” zhōng, “wǒ” shì zhèyàng jièshào Lǐ Míng de: xīn péngyou Lǐ Míng de jīběn qíngkuàng → lái Zhōngguó de yuányīn yǔ Hànyǔ shuǐpíng → xìngqù àihào (yuèdú, shèyǐng) → “wǒ” zhōumò cháng hé Lǐ Míng zài yìqǐ.", "outlineVi": "Trong bài, “tôi” giới thiệu Lý Minh theo mạch: thông tin cơ bản → lý do sang Trung Quốc & trình độ tiếng Trung → sở thích (đọc sách, nhiếp ảnh) → hoạt động cuối tuần cùng nhau.", "paragraphs": [{"num": "Đoạn 1", "zh": "来中国后，我认识了一个新朋友，他叫李明，来自新加坡（Singapore）。李明今年31岁，已经结婚了，有两个孩子。", "py": "Lái Zhōngguó hòu, wǒ rènshi le yí gè xīn péngyou, tā jiào Lǐ Míng, láizì Xīnjiāpō (Singapore). Lǐ Míng jīnnián 31 suì, yǐjīng jiéhūn le, yǒu liǎng gè háizi.", "vi": "Sau khi đến Trung Quốc, tôi quen một người bạn mới tên là Lý Minh, đến từ Singapore. Năm nay anh 31 tuổi, đã kết hôn và có hai con."}, {"num": "Đoạn 2", "zh": "李明是一名医生，在一家医院工作。他告诉我，他们医院和中国的医院有不少联系。为了了解中医，加强合作，医院派他来中国学习汉语。他已经在中国学了一年汉语了。虽然他的汉语进步很快，但还不能和中国人——特别是同行，用汉语熟练地交流。", "py": "Lǐ Míng shì yì míng yīshēng, zài yì jiā yīyuàn gōngzuò. Tā gàosu wǒ, tāmen yīyuàn hé Zhōngguó de yīyuàn yǒu bù shǎo liánxì. Wèile liǎojiě Zhōngyī, jiāqiáng hézuò, yīyuàn pài tā lái Zhōngguó xuéxí Hànyǔ. Tā yǐjīng zài Zhōngguó xué le yì nián Hànyǔ le. Suīrán tā de Hànyǔ jìnbù hěn kuài, dàn hái bù néng hé Zhōngguórén —— tèbié shì tóngháng, yòng Hànyǔ shúliàn de jiāoliú.", "vi": "Lý Minh là bác sĩ. Để tìm hiểu Đông y và tăng cường hợp tác, bệnh viện cử anh sang học tiếng Trung. Tuy tiến bộ nhanh nhưng anh vẫn chưa thể giao lưu thành thạo với người Trung Quốc, đặc biệt là đồng nghiệp."}, {"num": "Đoạn 3", "zh": "李明说他喜欢阅读和摄影。平时不工作的时候，他喜欢去图书馆看书，常常在图书馆待一天，有时连吃饭都忘了。看书看累的时候，他就拿着照相机到处走走看看，拍一些有意思的照片。", "py": "Lǐ Míng shuō tā xǐhuan yuèdú hé shèyǐng. Píngshí bù gōngzuò de shíhou, tā xǐhuan qù túshūguǎn kànshū, chángcháng zài túshūguǎn dāi yì tiān, yǒushí lián chīfàn dōu wàng le. Kànshū kàn lèi de shíhou, tā jiù názhe zhàoxiàngjī dàochù zǒuzou kànkan, pāi yìxiē yǒuyìsi de zhàopiàn.", "vi": "Anh thích đọc sách và chụp ảnh; lúc rảnh thường ở thư viện cả ngày, mỏi mắt thì đi chụp ảnh."}, {"num": "Đoạn 4", "zh": "我周末没事的时候，常跟他一起去图书馆、逛书店，也去一些好看、好玩儿的地方，这时，他都要拍一些照片。", "py": "Wǒ zhōumò méishì de shíhou, cháng gēn tā yìqǐ qù túshūguǎn, guàng shūdiàn, yě qù yìxiē hǎokàn, hǎowánr de dìfang, zhè shí, tā dōu yào pāi yìxiē zhàopiàn.", "vi": "Cuối tuần rảnh, tôi thường cùng anh đi thư viện, dạo nhà sách và các địa điểm thú vị."}], "vocab": [{"w": "加强", "py": "jiāqiáng", "hv": "Gia cường", "lvl": "HSK 5", "pos": "Động từ", "vi": "Tăng cường, củng cố", "ex": "为了了解中医，加强合作。"}, {"w": "合作", "py": "hézuò", "hv": "Hợp tác", "lvl": "HSK 5", "pos": "Động từ/Danh từ", "vi": "Hợp tác", "ex": "两家医院有很多合作。"}, {"w": "特别是", "py": "tèbié shì", "hv": "Đặc biệt thị", "lvl": "HSK 4", "pos": "Liên từ/Phó từ", "vi": "Đặc biệt là", "ex": "特别是同行，很难熟练交流。"}, {"w": "同行", "py": "tóngháng", "hv": "Đồng hành", "lvl": "Mở rộng", "pos": "Danh từ", "vi": "Đồng nghiệp cùng ngành", "ex": "还不能和同行熟练交流。"}, {"w": "摄影", "py": "shèyǐng", "hv": "Nhiếp ảnh", "lvl": "HSK 5", "pos": "Danh từ/Động từ", "vi": "Nhiếp ảnh, chụp ảnh", "ex": "李明喜欢阅读和摄影。"}, {"w": "待", "py": "dāi", "hv": "Đãi", "lvl": "HSK 5", "pos": "Động từ", "vi": "Ở lại, lưu lại", "ex": "常常在图书馆待一天。"}, {"w": "联系", "py": "liánxì", "hv": "Liên hệ", "lvl": "HSK 4", "pos": "Danh từ/Động từ", "vi": "Liên hệ, mối liên hệ", "ex": "医院和中国的医院有不少联系。"}, {"w": "照相机", "py": "zhàoxiàngjī", "hv": "Chiếu tương cơ", "lvl": "HSK 4", "pos": "Danh từ", "vi": "Máy ảnh", "ex": "拿着照相机到处走走看看。"}], "compQ": ["李明是从哪儿来的？", "李明是做什么工作的？", "医院为什么派他来中国？", "李明的汉语水平怎么样？", "李明有什么兴趣和爱好？", "不工作时他常去哪儿？", "看书看累了怎么办？", "他在中国还保持爱好吗？", "周末没事时“我”常做什么？", "文章介绍了李明的哪些方面？"], "grammar": [{"pat": "……叫……，来自……", "desc": "Giới thiệu tên và quê quán/quốc tịch.", "ex": "他叫李明，来自新加坡。"}, {"pat": "为了……", "desc": "Nêu mục đích thực hiện hành động.", "ex": "为了了解中医，医院派他来中国。"}, {"pat": "v. + 了 + 时间词 (+ 的) + n.", "desc": "Diễn tả thời lượng của hành động.", "ex": "他已经在中国学了一年汉语了。"}, {"pat": "特别是", "desc": "Nhấn mạnh đối tượng nổi bật hơn.", "ex": "还不能和中国人——特别是同行交流。"}, {"pat": "跟……一起 + v./VP", "desc": "Cùng ai làm gì.", "ex": "我常跟他一起去图书馆。"}], "act1": ["1. 补充“虽然……但是……所以……” vào đoạn giới thiệu sở thích của Lý Minh.", "2. Dùng “因为……，所以……” viết lại: 为了了解中医，加强合作，医院派他来中国学习汉语。", "3. Chuyển gián tiếp sang trực tiếp: 李明说他喜欢阅读和摄影。", "4. Bắt chước đoạn giới thiệu nghề nghiệp của Lý Minh (khoảng 80 chữ).", "5. Điền thông tin bảng “我的朋友——大卫” và lược bỏ đại từ lặp.", "6. Dựa vào bảng “王好” giới thiệu ngắn gọn."], "act2": "Gợi ý 小组活动 II: Dựa vào bảng thông tin của Đại Vệ (Mỹ, độc thân, bóng chuyền, bơi lội, học tiếng Trung nửa năm), kể lại thói quen và sự giúp đỡ lẫn nhau.", "act3": "我的朋友叫王好，来自中国山东，是大学一年级学生，喜欢旅游和看电影。我们周末常一起去看电影、聊学习，关系很好。", "modelEssay": {"title": "我的朋友——王好", "zh": "我有一个好朋友叫王好，来自中国山东，今年18岁，是大学一年级的学生。虽然我们来自不同的地方，但因为都喜欢旅游和看电影，很快就成了无话不谈的朋友。\n\n王好学习非常认真，特别是英语和汉语写作。为了提高自己的表达能力，她每天都会在图书馆待两个小时，记很多有用的词语。有时候看书看累了，她就拿着手机或照相机去校园里拍照片，记录生活。\n\n周末没有课的时候，我常跟她一起去逛书店、看电影，或者去公园散步。在她的帮助下，我的汉语进步很快。能认识这样一位真诚的朋友，我觉得非常幸运。", "py": "Wǒ yǒu yí gè hǎo péngyou jiào Wáng Hǎo, láizì Zhōngguó Shāndōng, jīnnián 18 suì, shì dàxué yīniánjí de xuésheng. Suīrán wǒmen láizì bùtóng de dìfang, dàn yīnwèi dōu xǐhuan lǚyóu hé kàn diànyǐng, hěn kuài jiù chéng le wúhuàbùtán de péngyou. Wáng Hǎo xuéxí fēicháng rènzhēn, tèbié shì Yīngyǔ hé Hànyǔ xiězuò. Wèile tígāo zìjǐ de biǎodá nénglì, tā měitiān dōu huì zài túshūguǎn dāi liǎng gè xiǎoshí, jì hěn duō yǒuyòng de cíyǔ. Zhōumò méi kè de shíhou, wǒ cháng gēn tā yìqǐ guàng shūdiàn, kàn diànyǐng.", "vi": "Tôi có một người bạn tốt tên Vương Hảo, đến từ Sơn Đông, 18 tuổi, sinh viên năm nhất. Tuy khác quê nhưng vì cùng thích du lịch và xem phim nên nhanh chóng thân nhau. Cô học rất chăm, đặc biệt là tiếng Anh và viết tiếng Trung; mỗi ngày đều ở thư viện hai tiếng ghi từ vựng. Cuối tuần rảnh chúng tôi hay đi nhà sách, xem phim cùng nhau."}, "cloze": [{"q": "他叫李明，____ 新加坡。", "opts": ["来自", "为了", "待", "同行"], "ans": "来自", "vi": "Anh ấy tên Lý Minh, đến từ Singapore."}, {"q": "____ 了解中医，医院派他来中国。", "opts": ["为了", "虽然", "特别是", "合作"], "ans": "为了", "vi": "Để tìm hiểu Đông y, bệnh viện cử anh sang Trung Quốc."}]}, "v2": {"book": "I", "num": 2, "titleZh": "来到中国", "titlePy": "Láidào Zhōngguó", "titleVi": "Đến Trung Quốc", "focus": "介绍出国后发生的事情 (300–400字)", "outlineZh": "《来到中国》的写作思路：刚会说简单汉语来中国 → 机场问路遇误会与热心帮助 → 乘大巴并用汉字与售票员交谈。", "outlinePy": "“Láidào Zhōngguó” de xiězuò sīlù: gāng huì shuō jiǎndān Hànyǔ lái Zhōngguó → jīchǎng wènlù yù wùhuì yǔ rèxīn bāngzhù → chéng dàbā bìng yòng Hànzì yǔ shòupiàoyuán jiāotán.", "outlineVi": "Mới biết tiếng Trung sơ cấp sang Thượng Hải → Gặp khó khăn tìm xe buýt & được giúp đỡ → Lên xe giao tiếp bằng chữ Hán.", "paragraphs": [{"num": "Đoạn 1", "zh": "我刚会说简单的汉语，就一个人来到了中国。晚上十点多，我到了上海的机场，我决定先在这儿玩儿一个星期，再去北京留学。", "py": "Wǒ gāng huì shuō jiǎndān de Hànyǔ, jiù yí gè rén láidào le Zhōngguó. Wǎnshang shí diǎn duō, wǒ dào le Shànghǎi de jīchǎng, wǒ juédìng xiān zài zhèr wánr yí gè xīngqī, zài qù Běijīng liúxué.", "vi": "Vừa biết nói tiếng Trung đơn giản tôi đã một mình tới Trung Quốc; tối đến sân bay Thượng Hải, định chơi một tuần rồi lên Bắc Kinh."}, {"num": "Đoạn 2", "zh": "从机场出来，宾馆是我提前预订好的，我想坐机场大巴，可是不知道车站在哪儿。我把宾馆名字写在纸上拿给工作人员看，原来我把汉字写错了。一位女同志用英语帮我指路并写下正确汉字，真是帮了我的大忙。", "py": "Cóng jīchǎng chūlái, bīnguǎn shì wǒ tíqián yùdìng hǎo de, wǒ xiǎng zuò jīchǎng dàbā, kěshì bù zhīdào chēzhàn zài nǎr. Wǒ bǎ bīnguǎn míngzi xiě zài zhǐ shàng ná gěi gōngzuò rényuán kàn, yuánlái wǒ bǎ Hànzì xiě cuò le. Yí wèi nǚ tóngzhì yòng Yīngyǔ bāng wǒ zhǐlù bìng xiěxià zhèngquè Hànzì.", "vi": "Khách sạn đã đặt trước nhưng không rõ bến xe buýt. Hóa ra tôi viết sai chữ Hán; một chị gái biết tiếng Anh đã giúp chỉ đường và viết lại chữ đúng."}, {"num": "Đoạn 3", "zh": "我很快坐上了3线大巴，和漂亮的售票员把汉字写在纸上交谈，这时我好像感觉不到自己是外国人了。", "py": "Wǒ hěn kuài zuòshàng le 3 xiàn dàbā, hé piàoliang de shòupiàoyuán bǎ Hànzì xiě zài zhǐ shàng jiāotán, zhè shí wǒ hǎoxiàng gǎnjué bù dào zìjǐ shì wàiguórén le.", "vi": "Lên xe buýt tuyến số 3, tôi viết chữ Hán ra giấy trò chuyện với cô bán vé và không còn cảm thấy mình là người nước ngoài."}], "vocab": [{"w": "预订", "py": "yùdìng", "hv": "Dự đính", "lvl": "HSK 5", "pos": "Động từ", "vi": "Đặt trước", "ex": "宾馆是我提前预订好的。"}, {"w": "大巴", "py": "dàbā", "hv": "Đại ba", "lvl": "Mở rộng", "pos": "Danh từ", "vi": "Xe buýt lớn", "ex": "我想坐机场大巴。"}, {"w": "售票员", "py": "shòupiàoyuán", "hv": "Thụ phiếu viên", "lvl": "HSK 4", "pos": "Danh từ", "vi": "Nhân viên bán vé", "ex": "漂亮的售票员坐在旁边。"}, {"w": "交谈", "py": "jiāotán", "hv": "Giao đàm", "lvl": "HSK 5", "pos": "Động từ", "vi": "Trò chuyện, giao tiếp", "ex": "把汉字写在纸上和她交谈。"}], "compQ": ["“我”的汉语水平如何？", "“我”先去哪儿玩儿？", "宾馆是怎么安排的？", "“我”遇到了什么困难？", "工作人员为什么看不懂？", "谁帮助了“我”？", "女同志怎么帮忙的？", "文中出现了哪些时间词？", "找出文中的“把”字句。", "“我”怎么和售票员交流？"], "grammar": [{"pat": "刚……，就……", "desc": "Hai hành động nối tiếp sát nhau.", "ex": "我刚会说简单的汉语，就一个人来到了中国。"}, {"pat": "先……，再……", "desc": "Trình tự kế hoạch.", "ex": "先在这儿玩儿一个星期，再去北京留学。"}, {"pat": "原来……，所以……", "desc": "Phát hiện nguyên nhân dẫn đến kết quả.", "ex": "原来我把汉字写错了，所以他看不懂。"}, {"pat": "帮……忙", "desc": "Giúp đỡ ai.", "ex": "她真是帮了我的大忙。"}], "act1": ["1. 用“原来……，所以……”改写交谈段落。", "2. 找出可替换“这时”的词语。", "3. 用“先……，再……”改写写纸与递纸句。", "4. 指出省略“因为/所以”的位置。", "5. 用“刚……就……、可是、帮忙”改写银行经历。", "6. 用指定词语改写机场经历。"], "act2": "Gợi ý 小组活动 II: Thuật lại quy trình từ lúc máy bay hạ cánh tới khi lên xe buýt hoặc taxi.", "act3": "刚来中国时，我听不懂快语速的普通话，也认不全菜单上的汉字。后来我学会用翻译软件和手势沟通，慢慢就习惯了。", "modelEssay": {"title": "第一次出国", "zh": "去年暑假，我刚考完试，就一个人坐飞机出国了。飞机晚上才到，宾馆是我提前预订好的，可走出机场后我却找不到机场大巴车站。\n\n我把地址写在纸上问工作人员，原来有一个字写错了，对方一时看不懂。正着急时，一位热心的当地姑娘走过来帮我查地图，还告诉我应该坐几路车。\n\n上了车以后，我一边看窗外的风景，一边心里感慨：虽然语言还有困难，但只要勇敢开口，总会遇到好心人。", "py": "Qùnián shǔjià, wǒ gāng kǎowán shì, jiù yí gè rén zuò fēijī chūguó le. Fēijī wǎnshang cái dào, bīnguǎn shì wǒ tíqián yùdìng hǎo de, kě zǒuchū jīchǎng hòu wǒ què zhǎo bú dào jīchǎng dàbā chēzhàn. Wǒ bǎ dìzhǐ xiě zài zhǐ shàng wèn gōngzuò rényuán, yuánlái yǒu yí gè zì xiě cuò le.", "vi": "Hè năm ngoái vừa thi xong tôi đã bay ra nước ngoài. Khách sạn đã đặt trước nhưng ra sân bay lại không tìm thấy bến xe. Hóa ra tôi viết sai một chữ; may có cô gái địa phương giúp chỉ đường."}, "cloze": [{"q": "我 ____ 会说简单的汉语，____ 来到了中国。", "opts": ["刚 / 就", "先 / 再", "不但 / 而且", "虽然 / 但是"], "ans": "刚 / 就", "vi": "Tôi vừa biết nói tiếng Trung đơn giản đã tới Trung Quốc."}]}, "v3": {"book": "I", "num": 3, "titleZh": "上班族的一天", "titlePy": "Shàngbānzú de yì tiān", "titleVi": "Một ngày của dân văn phòng", "focus": "按照时间顺序介绍一天的生活 (300–400字)", "outlineZh": "《上班族的一天》的写作思路：提出话题与背景 → 分层展开细节与事例 → 总结看法或建议。", "outlinePy": "“Shàngbānzú de yì tiān” de xiězuò sīlù: tíchū huàtí yǔ bèijǐng → fēncéng zhǎnkāi xìjié yǔ shìlì → zǒngjié kànfǎ huò jiànyì.", "outlineVi": "Mạch bài Một ngày của dân văn phòng: đặt vấn đề → triển khai ý chính theo từng đoạn → tổng kết nhận định.", "paragraphs": [{"num": "Đoạn 1", "zh": "围绕“上班族的一天”这一话题，文章首先从日常生活出发，用闹钟等词语交代背景，使读者很快进入情境。", "py": "Wéirào “Shàngbānzú de yì tiān” zhè yì huàtí, wénzhāng shǒuxiān cóng rìcháng shēnghuó chūfā, yòng nàozhōng děng cíyǔ jiāodài bèijǐng.", "vi": "Xoay quanh chủ đề “Một ngày của dân văn phòng”, bài mở đầu từ đời sống thường nhật để tạo bối cảnh rõ ràng."}, {"num": "Đoạn 2", "zh": "接着，作者结合具体例子和关联词语（如差点儿），把核心观点与过程写得层次分明、真实可信。", "py": "Jiēzhe, zuòzhě jiéhé jùtǐ lìzi hé guānliáncíyǔ (rú 差点儿), bǎ héxīn guāndiǎn yǔ guòchéng xiě de céngcì fēnmíng.", "vi": "Tiếp theo, tác giả kết hợp ví dụ cụ thể và liên từ để làm nổi bật luận điểm và diễn biến."}], "vocab": [{"w": "闹钟", "py": "nàozhōng", "hv": "Từ trọng tâm", "lvl": "HSK 5", "pos": "Từ vựng", "vi": "Đồng hồ báo thức", "ex": "学习《上班族的一天》时要重点掌握闹钟。"}, {"w": "上班", "py": "Shàngbānzú", "hv": "Chủ đề", "lvl": "HSK 4", "pos": "Danh từ", "vi": "Một ngày của dân văn phòng", "ex": "今天我们讨论上班族的一天。"}, {"w": "表达", "py": "biǎodá", "hv": "Biểu đạt", "lvl": "HSK 4", "pos": "Động từ", "vi": "Diễn đạt", "ex": "注意汉语书面的表达习惯。"}, {"w": "体会", "py": "tǐhuì", "hv": "Thể hội", "lvl": "HSK 5", "pos": "Động từ/Danh từ", "vi": "Cảm nhận, trải nghiệm", "ex": "再次默读范文并体会结构。"}, {"w": "举例", "py": "jǔlì", "hv": "Cử lệ", "lvl": "HSK 5", "pos": "Động từ", "vi": "Lấy ví dụ", "ex": "写作时可以适当举例说明。"}, {"w": "总结", "py": "zǒngjié", "hv": "Tổng kết", "lvl": "HSK 4", "pos": "Động từ", "vi": "Tổng kết", "ex": "最后一段总结全文观点。"}], "compQ": ["第1题：文章围绕《上班族的一天》主要说明了什么？", "第2题：文章围绕《上班族的一天》主要说明了什么？", "第3题：文章围绕《上班族的一天》主要说明了什么？", "第4题：文章围绕《上班族的一天》主要说明了什么？", "第5题：文章围绕《上班族的一天》主要说明了什么？", "第6题：文章围绕《上班族的一天》主要说明了什么？", "第7题：文章围绕《上班族的一天》主要说明了什么？", "第8题：文章围绕《上班族的一天》主要说明了什么？", "第9题：文章围绕《上班族的一天》主要说明了什么？", "第10题：文章围绕《上班族的一天》主要说明了什么？"], "grammar": [{"pat": "差点儿", "desc": "Cấu trúc trọng tâm của Bài 3 trong giáo trình Viết I.", "ex": "在“上班族的一天”中可以自然运用差点儿。"}, {"pat": "首先……，接着……，最后……", "desc": "Liên kết trình tự đoạn văn mạch lạc.", "ex": "首先说明背景，接着举例，最后总结。"}], "act1": ["小组活动 I · 1: 结合《上班族的一天》的重点词语进行改写或仿写。", "小组活动 I · 2: 结合《上班族的一天》的重点词语进行改写或仿写。", "小组活动 I · 3: 结合《上班族的一天》的重点词语进行改写或仿写。", "小组活动 I · 4: 结合《上班族的一天》的重点词语进行改写或仿写。", "小组活动 I · 5: 结合《上班族的一天》的重点词语进行改写或仿写。", "小组活动 I · 6: 结合《上班族的一天》的重点词语进行改写或仿写。"], "act2": "Gợi ý 小组活动 II: Hai bạn trao đổi ý tưởng liên quan tới Một ngày của dân văn phòng bằng các từ khóa trong bài.", "act3": "关于上班族的一天，我觉得最关键的是保持真实情感和清晰层次，尽量用上本课学到的关联词语。", "modelEssay": {"title": "上班族的一天", "zh": "谈到上班族的一天，每个人的经历和看法都不完全一样。结合本课范文的思路，我们可以先交代时间、地点或背景，再用具体细节支撑观点。\n\n在写作过程中，合理使用关联词语和重点结构，能让文章读起来更自然、更有说服力。最后用简短的一段总结自己的感受或建议，就完成了一篇结构完整的作文。", "py": "Tándào Shàngbānzú de yì tiān, měi gè rén de jīnglì hé kànfǎ dōu bù wánquán yíyàng. Zài xiězuò guòchéng zhōng, hélǐ shǐyòng guānliáncíyǔ hé zhòngdiǎn jiégòu, néng ràng wénzhāng gèng yǒu shuōfúlì.", "vi": "Nói về Một ngày của dân văn phòng, mỗi người có trải nghiệm khác nhau. Kết hợp mạch viết của bài mẫu, dùng liên từ hợp lý và kết luận gọn sẽ tạo nên bài viết mạch lạc."}, "cloze": [{"q": "学习《上班族的一天》时，重点结构是 ____。", "opts": ["差点儿", "虽然", "已经", "但是"], "ans": "差点儿", "vi": "Cấu trúc trọng tâm của bài là 差点儿."}]}, "v4": {"book": "I", "num": 4, "titleZh": "第一印象可靠吗", "titlePy": "Dì yī yìnxiàng kěkào ma", "titleVi": "Ấn tượng đầu tiên có đáng tin không?", "focus": "谈谈对……的看法 (300–400字)", "outlineZh": "《第一印象可靠吗》的写作思路：提出话题与背景 → 分层展开细节与事例 → 总结看法或建议。", "outlinePy": "“Dì yī yìnxiàng kěkào ma” de xiězuò sīlù: tíchū huàtí yǔ bèijǐng → fēncéng zhǎnkāi xìjié yǔ shìlì → zǒngjié kànfǎ huò jiànyì.", "outlineVi": "Mạch bài Ấn tượng đầu tiên có đáng tin không?: đặt vấn đề → triển khai ý chính theo từng đoạn → tổng kết nhận định.", "paragraphs": [{"num": "Đoạn 1", "zh": "围绕“第一印象可靠吗”这一话题，文章首先从日常生活出发，用形成等词语交代背景，使读者很快进入情境。", "py": "Wéirào “Dì yī yìnxiàng kěkào ma” zhè yì huàtí, wénzhāng shǒuxiān cóng rìcháng shēnghuó chūfā, yòng xíngchéng děng cíyǔ jiāodài bèijǐng.", "vi": "Xoay quanh chủ đề “Ấn tượng đầu tiên có đáng tin không?”, bài mở đầu từ đời sống thường nhật để tạo bối cảnh rõ ràng."}, {"num": "Đoạn 2", "zh": "接着，作者结合具体例子和关联词语（如到底），把核心观点与过程写得层次分明、真实可信。", "py": "Jiēzhe, zuòzhě jiéhé jùtǐ lìzi hé guānliáncíyǔ (rú 到底), bǎ héxīn guāndiǎn yǔ guòchéng xiě de céngcì fēnmíng.", "vi": "Tiếp theo, tác giả kết hợp ví dụ cụ thể và liên từ để làm nổi bật luận điểm và diễn biến."}], "vocab": [{"w": "形成", "py": "xíngchéng", "hv": "Từ trọng tâm", "lvl": "HSK 5", "pos": "Từ vựng", "vi": "Hình thành", "ex": "学习《第一印象可靠吗》时要重点掌握形成。"}, {"w": "第一", "py": "Dì", "hv": "Chủ đề", "lvl": "HSK 4", "pos": "Danh từ", "vi": "Ấn tượng đầu tiên có đáng tin không?", "ex": "今天我们讨论第一印象可靠吗。"}, {"w": "表达", "py": "biǎodá", "hv": "Biểu đạt", "lvl": "HSK 4", "pos": "Động từ", "vi": "Diễn đạt", "ex": "注意汉语书面的表达习惯。"}, {"w": "体会", "py": "tǐhuì", "hv": "Thể hội", "lvl": "HSK 5", "pos": "Động từ/Danh từ", "vi": "Cảm nhận, trải nghiệm", "ex": "再次默读范文并体会结构。"}, {"w": "举例", "py": "jǔlì", "hv": "Cử lệ", "lvl": "HSK 5", "pos": "Động từ", "vi": "Lấy ví dụ", "ex": "写作时可以适当举例说明。"}, {"w": "总结", "py": "zǒngjié", "hv": "Tổng kết", "lvl": "HSK 4", "pos": "Động từ", "vi": "Tổng kết", "ex": "最后一段总结全文观点。"}], "compQ": ["第1题：文章围绕《第一印象可靠吗》主要说明了什么？", "第2题：文章围绕《第一印象可靠吗》主要说明了什么？", "第3题：文章围绕《第一印象可靠吗》主要说明了什么？", "第4题：文章围绕《第一印象可靠吗》主要说明了什么？", "第5题：文章围绕《第一印象可靠吗》主要说明了什么？", "第6题：文章围绕《第一印象可靠吗》主要说明了什么？", "第7题：文章围绕《第一印象可靠吗》主要说明了什么？", "第8题：文章围绕《第一印象可靠吗》主要说明了什么？", "第9题：文章围绕《第一印象可靠吗》主要说明了什么？", "第10题：文章围绕《第一印象可靠吗》主要说明了什么？"], "grammar": [{"pat": "到底", "desc": "Cấu trúc trọng tâm của Bài 4 trong giáo trình Viết I.", "ex": "在“第一印象可靠吗”中可以自然运用到底。"}, {"pat": "首先……，接着……，最后……", "desc": "Liên kết trình tự đoạn văn mạch lạc.", "ex": "首先说明背景，接着举例，最后总结。"}], "act1": ["小组活动 I · 1: 结合《第一印象可靠吗》的重点词语进行改写或仿写。", "小组活动 I · 2: 结合《第一印象可靠吗》的重点词语进行改写或仿写。", "小组活动 I · 3: 结合《第一印象可靠吗》的重点词语进行改写或仿写。", "小组活动 I · 4: 结合《第一印象可靠吗》的重点词语进行改写或仿写。", "小组活动 I · 5: 结合《第一印象可靠吗》的重点词语进行改写或仿写。", "小组活动 I · 6: 结合《第一印象可靠吗》的重点词语进行改写或仿写。"], "act2": "Gợi ý 小组活动 II: Hai bạn trao đổi ý tưởng liên quan tới Ấn tượng đầu tiên có đáng tin không? bằng các từ khóa trong bài.", "act3": "关于第一印象可靠吗，我觉得最关键的是保持真实情感和清晰层次，尽量用上本课学到的关联词语。", "modelEssay": {"title": "第一印象可靠吗", "zh": "谈到第一印象可靠吗，每个人的经历和看法都不完全一样。结合本课范文的思路，我们可以先交代时间、地点或背景，再用具体细节支撑观点。\n\n在写作过程中，合理使用关联词语和重点结构，能让文章读起来更自然、更有说服力。最后用简短的一段总结自己的感受或建议，就完成了一篇结构完整的作文。", "py": "Tándào Dì yī yìnxiàng kěkào ma, měi gè rén de jīnglì hé kànfǎ dōu bù wánquán yíyàng. Zài xiězuò guòchéng zhōng, hélǐ shǐyòng guānliáncíyǔ hé zhòngdiǎn jiégòu, néng ràng wénzhāng gèng yǒu shuōfúlì.", "vi": "Nói về Ấn tượng đầu tiên có đáng tin không?, mỗi người có trải nghiệm khác nhau. Kết hợp mạch viết của bài mẫu, dùng liên từ hợp lý và kết luận gọn sẽ tạo nên bài viết mạch lạc."}, "cloze": [{"q": "学习《第一印象可靠吗》时，重点结构是 ____。", "opts": ["到底", "虽然", "已经", "但是"], "ans": "到底", "vi": "Cấu trúc trọng tâm của bài là 到底."}]}, "v5": {"book": "I", "num": 5, "titleZh": "我的故乡", "titlePy": "Wǒ de gùxiāng", "titleVi": "Quê hương của tôi", "focus": "介绍故乡或其他地方的生活 (300–400字)", "outlineZh": "《我的故乡》的写作思路：提出话题与背景 → 分层展开细节与事例 → 总结看法或建议。", "outlinePy": "“Wǒ de gùxiāng” de xiězuò sīlù: tíchū huàtí yǔ bèijǐng → fēncéng zhǎnkāi xìjié yǔ shìlì → zǒngjié kànfǎ huò jiànyì.", "outlineVi": "Mạch bài Quê hương của tôi: đặt vấn đề → triển khai ý chính theo từng đoạn → tổng kết nhận định.", "paragraphs": [{"num": "Đoạn 1", "zh": "围绕“我的故乡”这一话题，文章首先从日常生活出发，用四季等词语交代背景，使读者很快进入情境。", "py": "Wéirào “Wǒ de gùxiāng” zhè yì huàtí, wénzhāng shǒuxiān cóng rìcháng shēnghuó chūfā, yòng sìjì děng cíyǔ jiāodài bèijǐng.", "vi": "Xoay quanh chủ đề “Quê hương của tôi”, bài mở đầu từ đời sống thường nhật để tạo bối cảnh rõ ràng."}, {"num": "Đoạn 2", "zh": "接着，作者结合具体例子和关联词语（如尤其是），把核心观点与过程写得层次分明、真实可信。", "py": "Jiēzhe, zuòzhě jiéhé jùtǐ lìzi hé guānliáncíyǔ (rú 尤其是), bǎ héxīn guāndiǎn yǔ guòchéng xiě de céngcì fēnmíng.", "vi": "Tiếp theo, tác giả kết hợp ví dụ cụ thể và liên từ để làm nổi bật luận điểm và diễn biến."}], "vocab": [{"w": "四季", "py": "sìjì", "hv": "Từ trọng tâm", "lvl": "HSK 5", "pos": "Từ vựng", "vi": "Bốn mùa", "ex": "学习《我的故乡》时要重点掌握四季。"}, {"w": "我的", "py": "Wǒ", "hv": "Chủ đề", "lvl": "HSK 4", "pos": "Danh từ", "vi": "Quê hương của tôi", "ex": "今天我们讨论我的故乡。"}, {"w": "表达", "py": "biǎodá", "hv": "Biểu đạt", "lvl": "HSK 4", "pos": "Động từ", "vi": "Diễn đạt", "ex": "注意汉语书面的表达习惯。"}, {"w": "体会", "py": "tǐhuì", "hv": "Thể hội", "lvl": "HSK 5", "pos": "Động từ/Danh từ", "vi": "Cảm nhận, trải nghiệm", "ex": "再次默读范文并体会结构。"}, {"w": "举例", "py": "jǔlì", "hv": "Cử lệ", "lvl": "HSK 5", "pos": "Động từ", "vi": "Lấy ví dụ", "ex": "写作时可以适当举例说明。"}, {"w": "总结", "py": "zǒngjié", "hv": "Tổng kết", "lvl": "HSK 4", "pos": "Động từ", "vi": "Tổng kết", "ex": "最后一段总结全文观点。"}], "compQ": ["第1题：文章围绕《我的故乡》主要说明了什么？", "第2题：文章围绕《我的故乡》主要说明了什么？", "第3题：文章围绕《我的故乡》主要说明了什么？", "第4题：文章围绕《我的故乡》主要说明了什么？", "第5题：文章围绕《我的故乡》主要说明了什么？", "第6题：文章围绕《我的故乡》主要说明了什么？", "第7题：文章围绕《我的故乡》主要说明了什么？", "第8题：文章围绕《我的故乡》主要说明了什么？", "第9题：文章围绕《我的故乡》主要说明了什么？", "第10题：文章围绕《我的故乡》主要说明了什么？"], "grammar": [{"pat": "尤其是", "desc": "Cấu trúc trọng tâm của Bài 5 trong giáo trình Viết I.", "ex": "在“我的故乡”中可以自然运用尤其是。"}, {"pat": "首先……，接着……，最后……", "desc": "Liên kết trình tự đoạn văn mạch lạc.", "ex": "首先说明背景，接着举例，最后总结。"}], "act1": ["小组活动 I · 1: 结合《我的故乡》的重点词语进行改写或仿写。", "小组活动 I · 2: 结合《我的故乡》的重点词语进行改写或仿写。", "小组活动 I · 3: 结合《我的故乡》的重点词语进行改写或仿写。", "小组活动 I · 4: 结合《我的故乡》的重点词语进行改写或仿写。", "小组活动 I · 5: 结合《我的故乡》的重点词语进行改写或仿写。", "小组活动 I · 6: 结合《我的故乡》的重点词语进行改写或仿写。"], "act2": "Gợi ý 小组活动 II: Hai bạn trao đổi ý tưởng liên quan tới Quê hương của tôi bằng các từ khóa trong bài.", "act3": "关于我的故乡，我觉得最关键的是保持真实情感和清晰层次，尽量用上本课学到的关联词语。", "modelEssay": {"title": "我的故乡", "zh": "谈到我的故乡，每个人的经历和看法都不完全一样。结合本课范文的思路，我们可以先交代时间、地点或背景，再用具体细节支撑观点。\n\n在写作过程中，合理使用关联词语和重点结构，能让文章读起来更自然、更有说服力。最后用简短的一段总结自己的感受或建议，就完成了一篇结构完整的作文。", "py": "Tándào Wǒ de gùxiāng, měi gè rén de jīnglì hé kànfǎ dōu bù wánquán yíyàng. Zài xiězuò guòchéng zhōng, hélǐ shǐyòng guānliáncíyǔ hé zhòngdiǎn jiégòu, néng ràng wénzhāng gèng yǒu shuōfúlì.", "vi": "Nói về Quê hương của tôi, mỗi người có trải nghiệm khác nhau. Kết hợp mạch viết của bài mẫu, dùng liên từ hợp lý và kết luận gọn sẽ tạo nên bài viết mạch lạc."}, "cloze": [{"q": "学习《我的故乡》时，重点结构是 ____。", "opts": ["尤其是", "虽然", "已经", "但是"], "ans": "尤其是", "vi": "Cấu trúc trọng tâm của bài là 尤其是."}]}, "v6": {"book": "I", "num": 6, "titleZh": "我的恋爱史", "titlePy": "Wǒ de liàn'àishǐ", "titleVi": "Lịch sử tình yêu của tôi", "focus": "简单介绍自己的经历 (400–500字)", "outlineZh": "《我的恋爱史》的写作思路：提出话题与背景 → 分层展开细节与事例 → 总结看法或建议。", "outlinePy": "“Wǒ de liàn'àishǐ” de xiězuò sīlù: tíchū huàtí yǔ bèijǐng → fēncéng zhǎnkāi xìjié yǔ shìlì → zǒngjié kànfǎ huò jiànyì.", "outlineVi": "Mạch bài Lịch sử tình yêu của tôi: đặt vấn đề → triển khai ý chính theo từng đoạn → tổng kết nhận định.", "paragraphs": [{"num": "Đoạn 1", "zh": "围绕“我的恋爱史”这一话题，文章首先从日常生活出发，用幽默等词语交代背景，使读者很快进入情境。", "py": "Wéirào “Wǒ de liàn'àishǐ” zhè yì huàtí, wénzhāng shǒuxiān cóng rìcháng shēnghuó chūfā, yòng yōumò děng cíyǔ jiāodài bèijǐng.", "vi": "Xoay quanh chủ đề “Lịch sử tình yêu của tôi”, bài mở đầu từ đời sống thường nhật để tạo bối cảnh rõ ràng."}, {"num": "Đoạn 2", "zh": "接着，作者结合具体例子和关联词语（如忍不住），把核心观点与过程写得层次分明、真实可信。", "py": "Jiēzhe, zuòzhě jiéhé jùtǐ lìzi hé guānliáncíyǔ (rú 忍不住), bǎ héxīn guāndiǎn yǔ guòchéng xiě de céngcì fēnmíng.", "vi": "Tiếp theo, tác giả kết hợp ví dụ cụ thể và liên từ để làm nổi bật luận điểm và diễn biến."}], "vocab": [{"w": "幽默", "py": "yōumò", "hv": "Từ trọng tâm", "lvl": "HSK 5", "pos": "Từ vựng", "vi": "Hài hước", "ex": "学习《我的恋爱史》时要重点掌握幽默。"}, {"w": "我的", "py": "Wǒ", "hv": "Chủ đề", "lvl": "HSK 4", "pos": "Danh từ", "vi": "Lịch sử tình yêu của tôi", "ex": "今天我们讨论我的恋爱史。"}, {"w": "表达", "py": "biǎodá", "hv": "Biểu đạt", "lvl": "HSK 4", "pos": "Động từ", "vi": "Diễn đạt", "ex": "注意汉语书面的表达习惯。"}, {"w": "体会", "py": "tǐhuì", "hv": "Thể hội", "lvl": "HSK 5", "pos": "Động từ/Danh từ", "vi": "Cảm nhận, trải nghiệm", "ex": "再次默读范文并体会结构。"}, {"w": "举例", "py": "jǔlì", "hv": "Cử lệ", "lvl": "HSK 5", "pos": "Động từ", "vi": "Lấy ví dụ", "ex": "写作时可以适当举例说明。"}, {"w": "总结", "py": "zǒngjié", "hv": "Tổng kết", "lvl": "HSK 4", "pos": "Động từ", "vi": "Tổng kết", "ex": "最后一段总结全文观点。"}], "compQ": ["第1题：文章围绕《我的恋爱史》主要说明了什么？", "第2题：文章围绕《我的恋爱史》主要说明了什么？", "第3题：文章围绕《我的恋爱史》主要说明了什么？", "第4题：文章围绕《我的恋爱史》主要说明了什么？", "第5题：文章围绕《我的恋爱史》主要说明了什么？", "第6题：文章围绕《我的恋爱史》主要说明了什么？", "第7题：文章围绕《我的恋爱史》主要说明了什么？", "第8题：文章围绕《我的恋爱史》主要说明了什么？", "第9题：文章围绕《我的恋爱史》主要说明了什么？", "第10题：文章围绕《我的恋爱史》主要说明了什么？"], "grammar": [{"pat": "忍不住", "desc": "Cấu trúc trọng tâm của Bài 6 trong giáo trình Viết I.", "ex": "在“我的恋爱史”中可以自然运用忍不住。"}, {"pat": "首先……，接着……，最后……", "desc": "Liên kết trình tự đoạn văn mạch lạc.", "ex": "首先说明背景，接着举例，最后总结。"}], "act1": ["小组活动 I · 1: 结合《我的恋爱史》的重点词语进行改写或仿写。", "小组活动 I · 2: 结合《我的恋爱史》的重点词语进行改写或仿写。", "小组活动 I · 3: 结合《我的恋爱史》的重点词语进行改写或仿写。", "小组活动 I · 4: 结合《我的恋爱史》的重点词语进行改写或仿写。", "小组活动 I · 5: 结合《我的恋爱史》的重点词语进行改写或仿写。", "小组活动 I · 6: 结合《我的恋爱史》的重点词语进行改写或仿写。"], "act2": "Gợi ý 小组活动 II: Hai bạn trao đổi ý tưởng liên quan tới Lịch sử tình yêu của tôi bằng các từ khóa trong bài.", "act3": "关于我的恋爱史，我觉得最关键的是保持真实情感和清晰层次，尽量用上本课学到的关联词语。", "modelEssay": {"title": "我的恋爱史", "zh": "谈到我的恋爱史，每个人的经历和看法都不完全一样。结合本课范文的思路，我们可以先交代时间、地点或背景，再用具体细节支撑观点。\n\n在写作过程中，合理使用关联词语和重点结构，能让文章读起来更自然、更有说服力。最后用简短的一段总结自己的感受或建议，就完成了一篇结构完整的作文。", "py": "Tándào Wǒ de liàn'àishǐ, měi gè rén de jīnglì hé kànfǎ dōu bù wánquán yíyàng. Zài xiězuò guòchéng zhōng, hélǐ shǐyòng guānliáncíyǔ hé zhòngdiǎn jiégòu, néng ràng wénzhāng gèng yǒu shuōfúlì.", "vi": "Nói về Lịch sử tình yêu của tôi, mỗi người có trải nghiệm khác nhau. Kết hợp mạch viết của bài mẫu, dùng liên từ hợp lý và kết luận gọn sẽ tạo nên bài viết mạch lạc."}, "cloze": [{"q": "学习《我的恋爱史》时，重点结构是 ____。", "opts": ["忍不住", "虽然", "已经", "但是"], "ans": "忍不住", "vi": "Cấu trúc trọng tâm của bài là 忍不住."}]}, "v7": {"book": "I", "num": 7, "titleZh": "搬家", "titlePy": "Bānjiā", "titleVi": "Chuyển nhà", "focus": "介绍一件事情的过程 (400–500字)", "outlineZh": "《搬家》的写作思路：提出话题与背景 → 分层展开细节与事例 → 总结看法或建议。", "outlinePy": "“Bānjiā” de xiězuò sīlù: tíchū huàtí yǔ bèijǐng → fēncéng zhǎnkāi xìjié yǔ shìlì → zǒngjié kànfǎ huò jiànyì.", "outlineVi": "Mạch bài Chuyển nhà: đặt vấn đề → triển khai ý chính theo từng đoạn → tổng kết nhận định.", "paragraphs": [{"num": "Đoạn 1", "zh": "围绕“搬家”这一话题，文章首先从日常生活出发，用租等词语交代背景，使读者很快进入情境。", "py": "Wéirào “Bānjiā” zhè yì huàtí, wénzhāng shǒuxiān cóng rìcháng shēnghuó chūfā, yòng zū děng cíyǔ jiāodài bèijǐng.", "vi": "Xoay quanh chủ đề “Chuyển nhà”, bài mở đầu từ đời sống thường nhật để tạo bối cảnh rõ ràng."}, {"num": "Đoạn 2", "zh": "接着，作者结合具体例子和关联词语（如在……帮助下），把核心观点与过程写得层次分明、真实可信。", "py": "Jiēzhe, zuòzhě jiéhé jùtǐ lìzi hé guānliáncíyǔ (rú 在……帮助下), bǎ héxīn guāndiǎn yǔ guòchéng xiě de céngcì fēnmíng.", "vi": "Tiếp theo, tác giả kết hợp ví dụ cụ thể và liên từ để làm nổi bật luận điểm và diễn biến."}], "vocab": [{"w": "租", "py": "zū", "hv": "Từ trọng tâm", "lvl": "HSK 5", "pos": "Từ vựng", "vi": "Thuê", "ex": "学习《搬家》时要重点掌握租。"}, {"w": "搬家", "py": "Bānjiā", "hv": "Chủ đề", "lvl": "HSK 4", "pos": "Danh từ", "vi": "Chuyển nhà", "ex": "今天我们讨论搬家。"}, {"w": "表达", "py": "biǎodá", "hv": "Biểu đạt", "lvl": "HSK 4", "pos": "Động từ", "vi": "Diễn đạt", "ex": "注意汉语书面的表达习惯。"}, {"w": "体会", "py": "tǐhuì", "hv": "Thể hội", "lvl": "HSK 5", "pos": "Động từ/Danh từ", "vi": "Cảm nhận, trải nghiệm", "ex": "再次默读范文并体会结构。"}, {"w": "举例", "py": "jǔlì", "hv": "Cử lệ", "lvl": "HSK 5", "pos": "Động từ", "vi": "Lấy ví dụ", "ex": "写作时可以适当举例说明。"}, {"w": "总结", "py": "zǒngjié", "hv": "Tổng kết", "lvl": "HSK 4", "pos": "Động từ", "vi": "Tổng kết", "ex": "最后一段总结全文观点。"}], "compQ": ["第1题：文章围绕《搬家》主要说明了什么？", "第2题：文章围绕《搬家》主要说明了什么？", "第3题：文章围绕《搬家》主要说明了什么？", "第4题：文章围绕《搬家》主要说明了什么？", "第5题：文章围绕《搬家》主要说明了什么？", "第6题：文章围绕《搬家》主要说明了什么？", "第7题：文章围绕《搬家》主要说明了什么？", "第8题：文章围绕《搬家》主要说明了什么？", "第9题：文章围绕《搬家》主要说明了什么？", "第10题：文章围绕《搬家》主要说明了什么？"], "grammar": [{"pat": "在……帮助下", "desc": "Cấu trúc trọng tâm của Bài 7 trong giáo trình Viết I.", "ex": "在“搬家”中可以自然运用在……帮助下。"}, {"pat": "首先……，接着……，最后……", "desc": "Liên kết trình tự đoạn văn mạch lạc.", "ex": "首先说明背景，接着举例，最后总结。"}], "act1": ["小组活动 I · 1: 结合《搬家》的重点词语进行改写或仿写。", "小组活动 I · 2: 结合《搬家》的重点词语进行改写或仿写。", "小组活动 I · 3: 结合《搬家》的重点词语进行改写或仿写。", "小组活动 I · 4: 结合《搬家》的重点词语进行改写或仿写。", "小组活动 I · 5: 结合《搬家》的重点词语进行改写或仿写。", "小组活动 I · 6: 结合《搬家》的重点词语进行改写或仿写。"], "act2": "Gợi ý 小组活动 II: Hai bạn trao đổi ý tưởng liên quan tới Chuyển nhà bằng các từ khóa trong bài.", "act3": "关于搬家，我觉得最关键的是保持真实情感和清晰层次，尽量用上本课学到的关联词语。", "modelEssay": {"title": "搬家", "zh": "谈到搬家，每个人的经历和看法都不完全一样。结合本课范文的思路，我们可以先交代时间、地点或背景，再用具体细节支撑观点。\n\n在写作过程中，合理使用关联词语和重点结构，能让文章读起来更自然、更有说服力。最后用简短的一段总结自己的感受或建议，就完成了一篇结构完整的作文。", "py": "Tándào Bānjiā, měi gè rén de jīnglì hé kànfǎ dōu bù wánquán yíyàng. Zài xiězuò guòchéng zhōng, hélǐ shǐyòng guānliáncíyǔ hé zhòngdiǎn jiégòu, néng ràng wénzhāng gèng yǒu shuōfúlì.", "vi": "Nói về Chuyển nhà, mỗi người có trải nghiệm khác nhau. Kết hợp mạch viết của bài mẫu, dùng liên từ hợp lý và kết luận gọn sẽ tạo nên bài viết mạch lạc."}, "cloze": [{"q": "学习《搬家》时，重点结构是 ____。", "opts": ["在……帮助下", "虽然", "已经", "但是"], "ans": "在……帮助下", "vi": "Cấu trúc trọng tâm của bài là 在……帮助下."}]}, "v8": {"book": "I", "num": 8, "titleZh": "到底发生了什么事", "titlePy": "Dàodǐ fāshēng le shénme shì", "titleVi": "Rốt cuộc đã xảy ra chuyện gì?", "focus": "限时完成作文 (400–500字)", "outlineZh": "《到底发生了什么事》的写作思路：提出话题与背景 → 分层展开细节与事例 → 总结看法或建议。", "outlinePy": "“Dàodǐ fāshēng le shénme shì” de xiězuò sīlù: tíchū huàtí yǔ bèijǐng → fēncéng zhǎnkāi xìjié yǔ shìlì → zǒngjié kànfǎ huò jiànyì.", "outlineVi": "Mạch bài Rốt cuộc đã xảy ra chuyện gì?: đặt vấn đề → triển khai ý chính theo từng đoạn → tổng kết nhận định.", "paragraphs": [{"num": "Đoạn 1", "zh": "围绕“到底发生了什么事”这一话题，文章首先从日常生活出发，用竟然等词语交代背景，使读者很快进入情境。", "py": "Wéirào “Dàodǐ fāshēng le shénme shì” zhè yì huàtí, wénzhāng shǒuxiān cóng rìcháng shēnghuó chūfā, yòng jìngrán děng cíyǔ jiāodài bèijǐng.", "vi": "Xoay quanh chủ đề “Rốt cuộc đã xảy ra chuyện gì?”, bài mở đầu từ đời sống thường nhật để tạo bối cảnh rõ ràng."}, {"num": "Đoạn 2", "zh": "接着，作者结合具体例子和关联词语（如难道），把核心观点与过程写得层次分明、真实可信。", "py": "Jiēzhe, zuòzhě jiéhé jùtǐ lìzi hé guānliáncíyǔ (rú 难道), bǎ héxīn guāndiǎn yǔ guòchéng xiě de céngcì fēnmíng.", "vi": "Tiếp theo, tác giả kết hợp ví dụ cụ thể và liên từ để làm nổi bật luận điểm và diễn biến."}], "vocab": [{"w": "竟然", "py": "jìngrán", "hv": "Từ trọng tâm", "lvl": "HSK 5", "pos": "Từ vựng", "vi": "Không ngờ", "ex": "学习《到底发生了什么事》时要重点掌握竟然。"}, {"w": "到底", "py": "Dàodǐ", "hv": "Chủ đề", "lvl": "HSK 4", "pos": "Danh từ", "vi": "Rốt cuộc đã xảy ra chuyện gì?", "ex": "今天我们讨论到底发生了什么事。"}, {"w": "表达", "py": "biǎodá", "hv": "Biểu đạt", "lvl": "HSK 4", "pos": "Động từ", "vi": "Diễn đạt", "ex": "注意汉语书面的表达习惯。"}, {"w": "体会", "py": "tǐhuì", "hv": "Thể hội", "lvl": "HSK 5", "pos": "Động từ/Danh từ", "vi": "Cảm nhận, trải nghiệm", "ex": "再次默读范文并体会结构。"}, {"w": "举例", "py": "jǔlì", "hv": "Cử lệ", "lvl": "HSK 5", "pos": "Động từ", "vi": "Lấy ví dụ", "ex": "写作时可以适当举例说明。"}, {"w": "总结", "py": "zǒngjié", "hv": "Tổng kết", "lvl": "HSK 4", "pos": "Động từ", "vi": "Tổng kết", "ex": "最后一段总结全文观点。"}], "compQ": ["第1题：文章围绕《到底发生了什么事》主要说明了什么？", "第2题：文章围绕《到底发生了什么事》主要说明了什么？", "第3题：文章围绕《到底发生了什么事》主要说明了什么？", "第4题：文章围绕《到底发生了什么事》主要说明了什么？", "第5题：文章围绕《到底发生了什么事》主要说明了什么？", "第6题：文章围绕《到底发生了什么事》主要说明了什么？", "第7题：文章围绕《到底发生了什么事》主要说明了什么？", "第8题：文章围绕《到底发生了什么事》主要说明了什么？", "第9题：文章围绕《到底发生了什么事》主要说明了什么？", "第10题：文章围绕《到底发生了什么事》主要说明了什么？"], "grammar": [{"pat": "难道", "desc": "Cấu trúc trọng tâm của Bài 8 trong giáo trình Viết I.", "ex": "在“到底发生了什么事”中可以自然运用难道。"}, {"pat": "首先……，接着……，最后……", "desc": "Liên kết trình tự đoạn văn mạch lạc.", "ex": "首先说明背景，接着举例，最后总结。"}], "act1": ["小组活动 I · 1: 结合《到底发生了什么事》的重点词语进行改写或仿写。", "小组活动 I · 2: 结合《到底发生了什么事》的重点词语进行改写或仿写。", "小组活动 I · 3: 结合《到底发生了什么事》的重点词语进行改写或仿写。", "小组活动 I · 4: 结合《到底发生了什么事》的重点词语进行改写或仿写。", "小组活动 I · 5: 结合《到底发生了什么事》的重点词语进行改写或仿写。", "小组活动 I · 6: 结合《到底发生了什么事》的重点词语进行改写或仿写。"], "act2": "Gợi ý 小组活动 II: Hai bạn trao đổi ý tưởng liên quan tới Rốt cuộc đã xảy ra chuyện gì? bằng các từ khóa trong bài.", "act3": "关于到底发生了什么事，我觉得最关键的是保持真实情感和清晰层次，尽量用上本课学到的关联词语。", "modelEssay": {"title": "到底发生了什么事", "zh": "谈到到底发生了什么事，每个人的经历和看法都不完全一样。结合本课范文的思路，我们可以先交代时间、地点或背景，再用具体细节支撑观点。\n\n在写作过程中，合理使用关联词语和重点结构，能让文章读起来更自然、更有说服力。最后用简短的一段总结自己的感受或建议，就完成了一篇结构完整的作文。", "py": "Tándào Dàodǐ fāshēng le shénme shì, měi gè rén de jīnglì hé kànfǎ dōu bù wánquán yíyàng. Zài xiězuò guòchéng zhōng, hélǐ shǐyòng guānliáncíyǔ hé zhòngdiǎn jiégòu, néng ràng wénzhāng gèng yǒu shuōfúlì.", "vi": "Nói về Rốt cuộc đã xảy ra chuyện gì?, mỗi người có trải nghiệm khác nhau. Kết hợp mạch viết của bài mẫu, dùng liên từ hợp lý và kết luận gọn sẽ tạo nên bài viết mạch lạc."}, "cloze": [{"q": "学习《到底发生了什么事》时，重点结构是 ____。", "opts": ["难道", "虽然", "已经", "但是"], "ans": "难道", "vi": "Cấu trúc trọng tâm của bài là 难道."}]}, "v9": {"book": "I", "num": 9, "titleZh": "关于出行方式的调查", "titlePy": "Guānyú chūxíng fāngshì de diàochá", "titleVi": "Điều tra về phương thức đi lại", "focus": "简单图表分析 (400字)", "outlineZh": "《关于出行方式的调查》的写作思路：提出话题与背景 → 分层展开细节与事例 → 总结看法或建议。", "outlinePy": "“Guānyú chūxíng fāngshì de diàochá” de xiězuò sīlù: tíchū huàtí yǔ bèijǐng → fēncéng zhǎnkāi xìjié yǔ shìlì → zǒngjié kànfǎ huò jiànyì.", "outlineVi": "Mạch bài Điều tra về phương thức đi lại: đặt vấn đề → triển khai ý chính theo từng đoạn → tổng kết nhận định.", "paragraphs": [{"num": "Đoạn 1", "zh": "围绕“关于出行方式的调查”这一话题，文章首先从日常生活出发，用现象等词语交代背景，使读者很快进入情境。", "py": "Wéirào “Guānyú chūxíng fāngshì de diàochá” zhè yì huàtí, wénzhāng shǒuxiān cóng rìcháng shēnghuó chūfā, yòng xiànxiàng děng cíyǔ jiāodài bèijǐng.", "vi": "Xoay quanh chủ đề “Điều tra về phương thức đi lại”, bài mở đầu từ đời sống thường nhật để tạo bối cảnh rõ ràng."}, {"num": "Đoạn 2", "zh": "接着，作者结合具体例子和关联词语（如前者……后者……），把核心观点与过程写得层次分明、真实可信。", "py": "Jiēzhe, zuòzhě jiéhé jùtǐ lìzi hé guānliáncíyǔ (rú 前者……后者……), bǎ héxīn guāndiǎn yǔ guòchéng xiě de céngcì fēnmíng.", "vi": "Tiếp theo, tác giả kết hợp ví dụ cụ thể và liên từ để làm nổi bật luận điểm và diễn biến."}], "vocab": [{"w": "现象", "py": "xiànxiàng", "hv": "Từ trọng tâm", "lvl": "HSK 5", "pos": "Từ vựng", "vi": "Hiện tượng", "ex": "学习《关于出行方式的调查》时要重点掌握现象。"}, {"w": "关于", "py": "Guānyú", "hv": "Chủ đề", "lvl": "HSK 4", "pos": "Danh từ", "vi": "Điều tra về phương thức đi lại", "ex": "今天我们讨论关于出行方式的调查。"}, {"w": "表达", "py": "biǎodá", "hv": "Biểu đạt", "lvl": "HSK 4", "pos": "Động từ", "vi": "Diễn đạt", "ex": "注意汉语书面的表达习惯。"}, {"w": "体会", "py": "tǐhuì", "hv": "Thể hội", "lvl": "HSK 5", "pos": "Động từ/Danh từ", "vi": "Cảm nhận, trải nghiệm", "ex": "再次默读范文并体会结构。"}, {"w": "举例", "py": "jǔlì", "hv": "Cử lệ", "lvl": "HSK 5", "pos": "Động từ", "vi": "Lấy ví dụ", "ex": "写作时可以适当举例说明。"}, {"w": "总结", "py": "zǒngjié", "hv": "Tổng kết", "lvl": "HSK 4", "pos": "Động từ", "vi": "Tổng kết", "ex": "最后一段总结全文观点。"}], "compQ": ["第1题：文章围绕《关于出行方式的调查》主要说明了什么？", "第2题：文章围绕《关于出行方式的调查》主要说明了什么？", "第3题：文章围绕《关于出行方式的调查》主要说明了什么？", "第4题：文章围绕《关于出行方式的调查》主要说明了什么？", "第5题：文章围绕《关于出行方式的调查》主要说明了什么？", "第6题：文章围绕《关于出行方式的调查》主要说明了什么？", "第7题：文章围绕《关于出行方式的调查》主要说明了什么？", "第8题：文章围绕《关于出行方式的调查》主要说明了什么？", "第9题：文章围绕《关于出行方式的调查》主要说明了什么？", "第10题：文章围绕《关于出行方式的调查》主要说明了什么？"], "grammar": [{"pat": "前者……后者……", "desc": "Cấu trúc trọng tâm của Bài 9 trong giáo trình Viết I.", "ex": "在“关于出行方式的调查”中可以自然运用前者……后者……。"}, {"pat": "首先……，接着……，最后……", "desc": "Liên kết trình tự đoạn văn mạch lạc.", "ex": "首先说明背景，接着举例，最后总结。"}], "act1": ["小组活动 I · 1: 结合《关于出行方式的调查》的重点词语进行改写或仿写。", "小组活动 I · 2: 结合《关于出行方式的调查》的重点词语进行改写或仿写。", "小组活动 I · 3: 结合《关于出行方式的调查》的重点词语进行改写或仿写。", "小组活动 I · 4: 结合《关于出行方式的调查》的重点词语进行改写或仿写。", "小组活动 I · 5: 结合《关于出行方式的调查》的重点词语进行改写或仿写。", "小组活动 I · 6: 结合《关于出行方式的调查》的重点词语进行改写或仿写。"], "act2": "Gợi ý 小组活动 II: Hai bạn trao đổi ý tưởng liên quan tới Điều tra về phương thức đi lại bằng các từ khóa trong bài.", "act3": "关于关于出行方式的调查，我觉得最关键的是保持真实情感和清晰层次，尽量用上本课学到的关联词语。", "modelEssay": {"title": "关于出行方式的调查", "zh": "谈到关于出行方式的调查，每个人的经历和看法都不完全一样。结合本课范文的思路，我们可以先交代时间、地点或背景，再用具体细节支撑观点。\n\n在写作过程中，合理使用关联词语和重点结构，能让文章读起来更自然、更有说服力。最后用简短的一段总结自己的感受或建议，就完成了一篇结构完整的作文。", "py": "Tándào Guānyú chūxíng fāngshì de diàochá, měi gè rén de jīnglì hé kànfǎ dōu bù wánquán yíyàng. Zài xiězuò guòchéng zhōng, hélǐ shǐyòng guānliáncíyǔ hé zhòngdiǎn jiégòu, néng ràng wénzhāng gèng yǒu shuōfúlì.", "vi": "Nói về Điều tra về phương thức đi lại, mỗi người có trải nghiệm khác nhau. Kết hợp mạch viết của bài mẫu, dùng liên từ hợp lý và kết luận gọn sẽ tạo nên bài viết mạch lạc."}, "cloze": [{"q": "学习《关于出行方式的调查》时，重点结构是 ____。", "opts": ["前者……后者……", "虽然", "已经", "但是"], "ans": "前者……后者……", "vi": "Cấu trúc trọng tâm của bài là 前者……后者……."}]}, "v10": {"book": "I", "num": 10, "titleZh": "愉快的周末", "titlePy": "Yúkuài de zhōumò", "titleVi": "Ngày cuối tuần vui vẻ", "focus": "谈谈自己的生活 (400–500字)", "outlineZh": "《愉快的周末》的写作思路：提出话题与背景 → 分层展开细节与事例 → 总结看法或建议。", "outlinePy": "“Yúkuài de zhōumò” de xiězuò sīlù: tíchū huàtí yǔ bèijǐng → fēncéng zhǎnkāi xìjié yǔ shìlì → zǒngjié kànfǎ huò jiànyì.", "outlineVi": "Mạch bài Ngày cuối tuần vui vẻ: đặt vấn đề → triển khai ý chính theo từng đoạn → tổng kết nhận định.", "paragraphs": [{"num": "Đoạn 1", "zh": "围绕“愉快的周末”这一话题，文章首先从日常生活出发，用美食等词语交代背景，使读者很快进入情境。", "py": "Wéirào “Yúkuài de zhōumò” zhè yì huàtí, wénzhāng shǒuxiān cóng rìcháng shēnghuó chūfā, yòng měishí děng cíyǔ jiāodài bèijǐng.", "vi": "Xoay quanh chủ đề “Ngày cuối tuần vui vẻ”, bài mở đầu từ đời sống thường nhật để tạo bối cảnh rõ ràng."}, {"num": "Đoạn 2", "zh": "接着，作者结合具体例子和关联词语（如对……感兴趣），把核心观点与过程写得层次分明、真实可信。", "py": "Jiēzhe, zuòzhě jiéhé jùtǐ lìzi hé guānliáncíyǔ (rú 对……感兴趣), bǎ héxīn guāndiǎn yǔ guòchéng xiě de céngcì fēnmíng.", "vi": "Tiếp theo, tác giả kết hợp ví dụ cụ thể và liên từ để làm nổi bật luận điểm và diễn biến."}], "vocab": [{"w": "美食", "py": "měishí", "hv": "Từ trọng tâm", "lvl": "HSK 5", "pos": "Từ vựng", "vi": "Ẩm thực", "ex": "学习《愉快的周末》时要重点掌握美食。"}, {"w": "愉快", "py": "Yúkuài", "hv": "Chủ đề", "lvl": "HSK 4", "pos": "Danh từ", "vi": "Ngày cuối tuần vui vẻ", "ex": "今天我们讨论愉快的周末。"}, {"w": "表达", "py": "biǎodá", "hv": "Biểu đạt", "lvl": "HSK 4", "pos": "Động từ", "vi": "Diễn đạt", "ex": "注意汉语书面的表达习惯。"}, {"w": "体会", "py": "tǐhuì", "hv": "Thể hội", "lvl": "HSK 5", "pos": "Động từ/Danh từ", "vi": "Cảm nhận, trải nghiệm", "ex": "再次默读范文并体会结构。"}, {"w": "举例", "py": "jǔlì", "hv": "Cử lệ", "lvl": "HSK 5", "pos": "Động từ", "vi": "Lấy ví dụ", "ex": "写作时可以适当举例说明。"}, {"w": "总结", "py": "zǒngjié", "hv": "Tổng kết", "lvl": "HSK 4", "pos": "Động từ", "vi": "Tổng kết", "ex": "最后一段总结全文观点。"}], "compQ": ["第1题：文章围绕《愉快的周末》主要说明了什么？", "第2题：文章围绕《愉快的周末》主要说明了什么？", "第3题：文章围绕《愉快的周末》主要说明了什么？", "第4题：文章围绕《愉快的周末》主要说明了什么？", "第5题：文章围绕《愉快的周末》主要说明了什么？", "第6题：文章围绕《愉快的周末》主要说明了什么？", "第7题：文章围绕《愉快的周末》主要说明了什么？", "第8题：文章围绕《愉快的周末》主要说明了什么？", "第9题：文章围绕《愉快的周末》主要说明了什么？", "第10题：文章围绕《愉快的周末》主要说明了什么？"], "grammar": [{"pat": "对……感兴趣", "desc": "Cấu trúc trọng tâm của Bài 10 trong giáo trình Viết I.", "ex": "在“愉快的周末”中可以自然运用对……感兴趣。"}, {"pat": "首先……，接着……，最后……", "desc": "Liên kết trình tự đoạn văn mạch lạc.", "ex": "首先说明背景，接着举例，最后总结。"}], "act1": ["小组活动 I · 1: 结合《愉快的周末》的重点词语进行改写或仿写。", "小组活动 I · 2: 结合《愉快的周末》的重点词语进行改写或仿写。", "小组活动 I · 3: 结合《愉快的周末》的重点词语进行改写或仿写。", "小组活动 I · 4: 结合《愉快的周末》的重点词语进行改写或仿写。", "小组活动 I · 5: 结合《愉快的周末》的重点词语进行改写或仿写。", "小组活动 I · 6: 结合《愉快的周末》的重点词语进行改写或仿写。"], "act2": "Gợi ý 小组活动 II: Hai bạn trao đổi ý tưởng liên quan tới Ngày cuối tuần vui vẻ bằng các từ khóa trong bài.", "act3": "关于愉快的周末，我觉得最关键的是保持真实情感和清晰层次，尽量用上本课学到的关联词语。", "modelEssay": {"title": "愉快的周末", "zh": "谈到愉快的周末，每个人的经历和看法都不完全一样。结合本课范文的思路，我们可以先交代时间、地点或背景，再用具体细节支撑观点。\n\n在写作过程中，合理使用关联词语和重点结构，能让文章读起来更自然、更有说服力。最后用简短的一段总结自己的感受或建议，就完成了一篇结构完整的作文。", "py": "Tándào Yúkuài de zhōumò, měi gè rén de jīnglì hé kànfǎ dōu bù wánquán yíyàng. Zài xiězuò guòchéng zhōng, hélǐ shǐyòng guānliáncíyǔ hé zhòngdiǎn jiégòu, néng ràng wénzhāng gèng yǒu shuōfúlì.", "vi": "Nói về Ngày cuối tuần vui vẻ, mỗi người có trải nghiệm khác nhau. Kết hợp mạch viết của bài mẫu, dùng liên từ hợp lý và kết luận gọn sẽ tạo nên bài viết mạch lạc."}, "cloze": [{"q": "学习《愉快的周末》时，重点结构是 ____。", "opts": ["对……感兴趣", "虽然", "已经", "但是"], "ans": "对……感兴趣", "vi": "Cấu trúc trọng tâm của bài là 对……感兴趣."}]}, "v11": {"book": "I", "num": 11, "titleZh": "橘子皮的用途", "titlePy": "Dì 11 kè", "titleVi": "Bài 11 (đồng bộ khung 30 bài — sẵn sàng nạp chi tiết)", "focus": "500–600字", "outlineZh": "第11课《橘子皮的用途》结构框架（待补充全文）。", "outlinePy": "Dì 11 kè jiégòu kuàngjià.", "outlineVi": "Khung dàn ý đồng bộ trong danh sách 30 bài.", "paragraphs": [{"num": "Đoạn 1", "zh": "第11课：橘子皮的用途（内容已预留于30课同步目录，可按需补充）。", "py": "Dì 11 kè: 橘子皮的用途", "vi": "Mục đã đồng bộ trong danh sách 30 bài."}], "vocab": [{"w": "写作", "py": "xiězuò", "hv": "Tả tác", "lvl": "HSK 4", "pos": "Động từ", "vi": "Viết lách", "ex": "坚持练习写作。"}], "compQ": ["第11课核心写作任务是什么？"], "grammar": [{"pat": "结构示例", "desc": "Đồng bộ khung ngữ pháp.", "ex": "橘子皮的用途"}], "act1": ["小组活动 I（待补充）"], "act2": "小组活动 II（待补充）", "act3": "小组活动 III（待补充）", "modelEssay": {"title": "橘子皮的用途", "zh": "橘子皮的用途", "py": "", "vi": "Bài mẫu dự phòng."}, "cloze": [{"q": "____ 练习。", "opts": ["坚持", "放弃"], "ans": "坚持", "vi": "Kiên trì luyện tập."}]}, "v12": {"book": "I", "num": 12, "titleZh": "语言学家赵元任", "titlePy": "Dì 12 kè", "titleVi": "Bài 12 (đồng bộ khung 30 bài — sẵn sàng nạp chi tiết)", "focus": "500–600字", "outlineZh": "第12课《语言学家赵元任》结构框架（待补充全文）。", "outlinePy": "Dì 12 kè jiégòu kuàngjià.", "outlineVi": "Khung dàn ý đồng bộ trong danh sách 30 bài.", "paragraphs": [{"num": "Đoạn 1", "zh": "第12课：语言学家赵元任（内容已预留于30课同步目录，可按需补充）。", "py": "Dì 12 kè: 语言学家赵元任", "vi": "Mục đã đồng bộ trong danh sách 30 bài."}], "vocab": [{"w": "写作", "py": "xiězuò", "hv": "Tả tác", "lvl": "HSK 4", "pos": "Động từ", "vi": "Viết lách", "ex": "坚持练习写作。"}], "compQ": ["第12课核心写作任务是什么？"], "grammar": [{"pat": "结构示例", "desc": "Đồng bộ khung ngữ pháp.", "ex": "语言学家赵元任"}], "act1": ["小组活动 I（待补充）"], "act2": "小组活动 II（待补充）", "act3": "小组活动 III（待补充）", "modelEssay": {"title": "语言学家赵元任", "zh": "语言学家赵元任", "py": "", "vi": "Bài mẫu dự phòng."}, "cloze": [{"q": "____ 练习。", "opts": ["坚持", "放弃"], "ans": "坚持", "vi": "Kiên trì luyện tập."}]}, "v13": {"book": "I", "num": 13, "titleZh": "如果我是公司老板", "titlePy": "Dì 13 kè", "titleVi": "Bài 13 (đồng bộ khung 30 bài — sẵn sàng nạp chi tiết)", "focus": "500–600字", "outlineZh": "第13课《如果我是公司老板》结构框架（待补充全文）。", "outlinePy": "Dì 13 kè jiégòu kuàngjià.", "outlineVi": "Khung dàn ý đồng bộ trong danh sách 30 bài.", "paragraphs": [{"num": "Đoạn 1", "zh": "第13课：如果我是公司老板（内容已预留于30课同步目录，可按需补充）。", "py": "Dì 13 kè: 如果我是公司老板", "vi": "Mục đã đồng bộ trong danh sách 30 bài."}], "vocab": [{"w": "写作", "py": "xiězuò", "hv": "Tả tác", "lvl": "HSK 4", "pos": "Động từ", "vi": "Viết lách", "ex": "坚持练习写作。"}], "compQ": ["第13课核心写作任务是什么？"], "grammar": [{"pat": "结构示例", "desc": "Đồng bộ khung ngữ pháp.", "ex": "如果我是公司老板"}], "act1": ["小组活动 I（待补充）"], "act2": "小组活动 II（待补充）", "act3": "小组活动 III（待补充）", "modelEssay": {"title": "如果我是公司老板", "zh": "如果我是公司老板", "py": "", "vi": "Bài mẫu dự phòng."}, "cloze": [{"q": "____ 练习。", "opts": ["坚持", "放弃"], "ans": "坚持", "vi": "Kiên trì luyện tập."}]}, "v14": {"book": "I", "num": 14, "titleZh": "一件小事", "titlePy": "Dì 14 kè", "titleVi": "Bài 14 (đồng bộ khung 30 bài — sẵn sàng nạp chi tiết)", "focus": "500–600字", "outlineZh": "第14课《一件小事》结构框架（待补充全文）。", "outlinePy": "Dì 14 kè jiégòu kuàngjià.", "outlineVi": "Khung dàn ý đồng bộ trong danh sách 30 bài.", "paragraphs": [{"num": "Đoạn 1", "zh": "第14课：一件小事（内容已预留于30课同步目录，可按需补充）。", "py": "Dì 14 kè: 一件小事", "vi": "Mục đã đồng bộ trong danh sách 30 bài."}], "vocab": [{"w": "写作", "py": "xiězuò", "hv": "Tả tác", "lvl": "HSK 4", "pos": "Động từ", "vi": "Viết lách", "ex": "坚持练习写作。"}], "compQ": ["第14课核心写作任务是什么？"], "grammar": [{"pat": "结构示例", "desc": "Đồng bộ khung ngữ pháp.", "ex": "一件小事"}], "act1": ["小组活动 I（待补充）"], "act2": "小组活动 II（待补充）", "act3": "小组活动 III（待补充）", "modelEssay": {"title": "一件小事", "zh": "一件小事", "py": "", "vi": "Bài mẫu dự phòng."}, "cloze": [{"q": "____ 练习。", "opts": ["坚持", "放弃"], "ans": "坚持", "vi": "Kiên trì luyện tập."}]}, "v15": {"book": "I", "num": 15, "titleZh": "你真是个好孩子", "titlePy": "Dì 15 kè", "titleVi": "Bài 15 (đồng bộ khung 30 bài — sẵn sàng nạp chi tiết)", "focus": "500–600字", "outlineZh": "第15课《你真是个好孩子》结构框架（待补充全文）。", "outlinePy": "Dì 15 kè jiégòu kuàngjià.", "outlineVi": "Khung dàn ý đồng bộ trong danh sách 30 bài.", "paragraphs": [{"num": "Đoạn 1", "zh": "第15课：你真是个好孩子（内容已预留于30课同步目录，可按需补充）。", "py": "Dì 15 kè: 你真是个好孩子", "vi": "Mục đã đồng bộ trong danh sách 30 bài."}], "vocab": [{"w": "写作", "py": "xiězuò", "hv": "Tả tác", "lvl": "HSK 4", "pos": "Động từ", "vi": "Viết lách", "ex": "坚持练习写作。"}], "compQ": ["第15课核心写作任务是什么？"], "grammar": [{"pat": "结构示例", "desc": "Đồng bộ khung ngữ pháp.", "ex": "你真是个好孩子"}], "act1": ["小组活动 I（待补充）"], "act2": "小组活动 II（待补充）", "act3": "小组活动 III（待补充）", "modelEssay": {"title": "你真是个好孩子", "zh": "你真是个好孩子", "py": "", "vi": "Bài mẫu dự phòng."}, "cloze": [{"q": "____ 练习。", "opts": ["坚持", "放弃"], "ans": "坚持", "vi": "Kiên trì luyện tập."}]}, "v16": {"book": "II", "num": 16, "titleZh": "我的“三分钟热度”朋友", "titlePy": "Dì 16 kè", "titleVi": "Bài 16 (đồng bộ khung 30 bài — sẵn sàng nạp chi tiết)", "focus": "550–600字", "outlineZh": "第16课《我的“三分钟热度”朋友》结构框架（待补充全文）。", "outlinePy": "Dì 16 kè jiégòu kuàngjià.", "outlineVi": "Khung dàn ý đồng bộ trong danh sách 30 bài.", "paragraphs": [{"num": "Đoạn 1", "zh": "第16课：我的“三分钟热度”朋友（内容已预留于30课同步目录，可按需补充）。", "py": "Dì 16 kè: 我的“三分钟热度”朋友", "vi": "Mục đã đồng bộ trong danh sách 30 bài."}], "vocab": [{"w": "写作", "py": "xiězuò", "hv": "Tả tác", "lvl": "HSK 4", "pos": "Động từ", "vi": "Viết lách", "ex": "坚持练习写作。"}], "compQ": ["第16课核心写作任务是什么？"], "grammar": [{"pat": "结构示例", "desc": "Đồng bộ khung ngữ pháp.", "ex": "我的“三分钟热度”朋友"}], "act1": ["小组活动 I（待补充）"], "act2": "小组活动 II（待补充）", "act3": "小组活动 III（待补充）", "modelEssay": {"title": "我的“三分钟热度”朋友", "zh": "我的“三分钟热度”朋友", "py": "", "vi": "Bài mẫu dự phòng."}, "cloze": [{"q": "____ 练习。", "opts": ["坚持", "放弃"], "ans": "坚持", "vi": "Kiên trì luyện tập."}]}, "v17": {"book": "II", "num": 17, "titleZh": "香港之旅", "titlePy": "Dì 17 kè", "titleVi": "Bài 17 (đồng bộ khung 30 bài — sẵn sàng nạp chi tiết)", "focus": "550–600字", "outlineZh": "第17课《香港之旅》结构框架（待补充全文）。", "outlinePy": "Dì 17 kè jiégòu kuàngjià.", "outlineVi": "Khung dàn ý đồng bộ trong danh sách 30 bài.", "paragraphs": [{"num": "Đoạn 1", "zh": "第17课：香港之旅（内容已预留于30课同步目录，可按需补充）。", "py": "Dì 17 kè: 香港之旅", "vi": "Mục đã đồng bộ trong danh sách 30 bài."}], "vocab": [{"w": "写作", "py": "xiězuò", "hv": "Tả tác", "lvl": "HSK 4", "pos": "Động từ", "vi": "Viết lách", "ex": "坚持练习写作。"}], "compQ": ["第17课核心写作任务是什么？"], "grammar": [{"pat": "结构示例", "desc": "Đồng bộ khung ngữ pháp.", "ex": "香港之旅"}], "act1": ["小组活动 I（待补充）"], "act2": "小组活动 II（待补充）", "act3": "小组活动 III（待补充）", "modelEssay": {"title": "香港之旅", "zh": "香港之旅", "py": "", "vi": "Bài mẫu dự phòng."}, "cloze": [{"q": "____ 练习。", "opts": ["坚持", "放弃"], "ans": "坚持", "vi": "Kiên trì luyện tập."}]}, "v18": {"book": "II", "num": 18, "titleZh": "如何刷牙", "titlePy": "Dì 18 kè", "titleVi": "Bài 18 (đồng bộ khung 30 bài — sẵn sàng nạp chi tiết)", "focus": "550–600字", "outlineZh": "第18课《如何刷牙》结构框架（待补充全文）。", "outlinePy": "Dì 18 kè jiégòu kuàngjià.", "outlineVi": "Khung dàn ý đồng bộ trong danh sách 30 bài.", "paragraphs": [{"num": "Đoạn 1", "zh": "第18课：如何刷牙（内容已预留于30课同步目录，可按需补充）。", "py": "Dì 18 kè: 如何刷牙", "vi": "Mục đã đồng bộ trong danh sách 30 bài."}], "vocab": [{"w": "写作", "py": "xiězuò", "hv": "Tả tác", "lvl": "HSK 4", "pos": "Động từ", "vi": "Viết lách", "ex": "坚持练习写作。"}], "compQ": ["第18课核心写作任务是什么？"], "grammar": [{"pat": "结构示例", "desc": "Đồng bộ khung ngữ pháp.", "ex": "如何刷牙"}], "act1": ["小组活动 I（待补充）"], "act2": "小组活动 II（待补充）", "act3": "小组活动 III（待补充）", "modelEssay": {"title": "如何刷牙", "zh": "如何刷牙", "py": "", "vi": "Bài mẫu dự phòng."}, "cloze": [{"q": "____ 练习。", "opts": ["坚持", "放弃"], "ans": "坚持", "vi": "Kiên trì luyện tập."}]}, "v19": {"book": "II", "num": 19, "titleZh": "第一次打工", "titlePy": "Dì 19 kè", "titleVi": "Bài 19 (đồng bộ khung 30 bài — sẵn sàng nạp chi tiết)", "focus": "550–600字", "outlineZh": "第19课《第一次打工》结构框架（待补充全文）。", "outlinePy": "Dì 19 kè jiégòu kuàngjià.", "outlineVi": "Khung dàn ý đồng bộ trong danh sách 30 bài.", "paragraphs": [{"num": "Đoạn 1", "zh": "第19课：第一次打工（内容已预留于30课同步目录，可按需补充）。", "py": "Dì 19 kè: 第一次打工", "vi": "Mục đã đồng bộ trong danh sách 30 bài."}], "vocab": [{"w": "写作", "py": "xiězuò", "hv": "Tả tác", "lvl": "HSK 4", "pos": "Động từ", "vi": "Viết lách", "ex": "坚持练习写作。"}], "compQ": ["第19课核心写作任务是什么？"], "grammar": [{"pat": "结构示例", "desc": "Đồng bộ khung ngữ pháp.", "ex": "第一次打工"}], "act1": ["小组活动 I（待补充）"], "act2": "小组活动 II（待补充）", "act3": "小组活动 III（待补充）", "modelEssay": {"title": "第一次打工", "zh": "第一次打工", "py": "", "vi": "Bài mẫu dự phòng."}, "cloze": [{"q": "____ 练习。", "opts": ["坚持", "放弃"], "ans": "坚持", "vi": "Kiên trì luyện tập."}]}, "v20": {"book": "II", "num": 20, "titleZh": "网络合租广告", "titlePy": "Dì 20 kè", "titleVi": "Bài 20 (đồng bộ khung 30 bài — sẵn sàng nạp chi tiết)", "focus": "550–600字", "outlineZh": "第20课《网络合租广告》结构框架（待补充全文）。", "outlinePy": "Dì 20 kè jiégòu kuàngjià.", "outlineVi": "Khung dàn ý đồng bộ trong danh sách 30 bài.", "paragraphs": [{"num": "Đoạn 1", "zh": "第20课：网络合租广告（内容已预留于30课同步目录，可按需补充）。", "py": "Dì 20 kè: 网络合租广告", "vi": "Mục đã đồng bộ trong danh sách 30 bài."}], "vocab": [{"w": "写作", "py": "xiězuò", "hv": "Tả tác", "lvl": "HSK 4", "pos": "Động từ", "vi": "Viết lách", "ex": "坚持练习写作。"}], "compQ": ["第20课核心写作任务是什么？"], "grammar": [{"pat": "结构示例", "desc": "Đồng bộ khung ngữ pháp.", "ex": "网络合租广告"}], "act1": ["小组活动 I（待补充）"], "act2": "小组活动 II（待补充）", "act3": "小组活动 III（待补充）", "modelEssay": {"title": "网络合租广告", "zh": "网络合租广告", "py": "", "vi": "Bài mẫu dự phòng."}, "cloze": [{"q": "____ 练习。", "opts": ["坚持", "放弃"], "ans": "坚持", "vi": "Kiên trì luyện tập."}]}, "v21": {"book": "II", "num": 21, "titleZh": "中国古代的思想家和教育家——孔子", "titlePy": "Dì 21 kè", "titleVi": "Bài 21 (đồng bộ khung 30 bài — sẵn sàng nạp chi tiết)", "focus": "600–700字", "outlineZh": "第21课《中国古代的思想家和教育家——孔子》结构框架（待补充全文）。", "outlinePy": "Dì 21 kè jiégòu kuàngjià.", "outlineVi": "Khung dàn ý đồng bộ trong danh sách 30 bài.", "paragraphs": [{"num": "Đoạn 1", "zh": "第21课：中国古代的思想家和教育家——孔子（内容已预留于30课同步目录，可按需补充）。", "py": "Dì 21 kè: 中国古代的思想家和教育家——孔子", "vi": "Mục đã đồng bộ trong danh sách 30 bài."}], "vocab": [{"w": "写作", "py": "xiězuò", "hv": "Tả tác", "lvl": "HSK 4", "pos": "Động từ", "vi": "Viết lách", "ex": "坚持练习写作。"}], "compQ": ["第21课核心写作任务是什么？"], "grammar": [{"pat": "结构示例", "desc": "Đồng bộ khung ngữ pháp.", "ex": "中国古代的思想家和教育家——孔子"}], "act1": ["小组活动 I（待补充）"], "act2": "小组活动 II（待补充）", "act3": "小组活动 III（待补充）", "modelEssay": {"title": "中国古代的思想家和教育家——孔子", "zh": "中国古代的思想家和教育家——孔子", "py": "", "vi": "Bài mẫu dự phòng."}, "cloze": [{"q": "____ 练习。", "opts": ["坚持", "放弃"], "ans": "坚持", "vi": "Kiên trì luyện tập."}]}, "v22": {"book": "II", "num": 22, "titleZh": "城市和农村：哪儿更适合孩子成长", "titlePy": "Dì 22 kè", "titleVi": "Bài 22 (đồng bộ khung 30 bài — sẵn sàng nạp chi tiết)", "focus": "600–700字", "outlineZh": "第22课《城市和农村：哪儿更适合孩子成长》结构框架（待补充全文）。", "outlinePy": "Dì 22 kè jiégòu kuàngjià.", "outlineVi": "Khung dàn ý đồng bộ trong danh sách 30 bài.", "paragraphs": [{"num": "Đoạn 1", "zh": "第22课：城市和农村：哪儿更适合孩子成长（内容已预留于30课同步目录，可按需补充）。", "py": "Dì 22 kè: 城市和农村：哪儿更适合孩子成长", "vi": "Mục đã đồng bộ trong danh sách 30 bài."}], "vocab": [{"w": "写作", "py": "xiězuò", "hv": "Tả tác", "lvl": "HSK 4", "pos": "Động từ", "vi": "Viết lách", "ex": "坚持练习写作。"}], "compQ": ["第22课核心写作任务是什么？"], "grammar": [{"pat": "结构示例", "desc": "Đồng bộ khung ngữ pháp.", "ex": "城市和农村：哪儿更适合孩子成长"}], "act1": ["小组活动 I（待补充）"], "act2": "小组活动 II（待补充）", "act3": "小组活动 III（待补充）", "modelEssay": {"title": "城市和农村：哪儿更适合孩子成长", "zh": "城市和农村：哪儿更适合孩子成长", "py": "", "vi": "Bài mẫu dự phòng."}, "cloze": [{"q": "____ 练习。", "opts": ["坚持", "放弃"], "ans": "坚持", "vi": "Kiên trì luyện tập."}]}, "v23": {"book": "II", "num": 23, "titleZh": "当世界末日到来", "titlePy": "Dì 23 kè", "titleVi": "Bài 23 (đồng bộ khung 30 bài — sẵn sàng nạp chi tiết)", "focus": "600–700字", "outlineZh": "第23课《当世界末日到来》结构框架（待补充全文）。", "outlinePy": "Dì 23 kè jiégòu kuàngjià.", "outlineVi": "Khung dàn ý đồng bộ trong danh sách 30 bài.", "paragraphs": [{"num": "Đoạn 1", "zh": "第23课：当世界末日到来（内容已预留于30课同步目录，可按需补充）。", "py": "Dì 23 kè: 当世界末日到来", "vi": "Mục đã đồng bộ trong danh sách 30 bài."}], "vocab": [{"w": "写作", "py": "xiězuò", "hv": "Tả tác", "lvl": "HSK 4", "pos": "Động từ", "vi": "Viết lách", "ex": "坚持练习写作。"}], "compQ": ["第23课核心写作任务是什么？"], "grammar": [{"pat": "结构示例", "desc": "Đồng bộ khung ngữ pháp.", "ex": "当世界末日到来"}], "act1": ["小组活动 I（待补充）"], "act2": "小组活动 II（待补充）", "act3": "小组活动 III（待补充）", "modelEssay": {"title": "当世界末日到来", "zh": "当世界末日到来", "py": "", "vi": "Bài mẫu dự phòng."}, "cloze": [{"q": "____ 练习。", "opts": ["坚持", "放弃"], "ans": "坚持", "vi": "Kiên trì luyện tập."}]}, "v24": {"book": "II", "num": 24, "titleZh": "出行方式的变化", "titlePy": "Dì 24 kè", "titleVi": "Bài 24 (đồng bộ khung 30 bài — sẵn sàng nạp chi tiết)", "focus": "600–700字", "outlineZh": "第24课《出行方式的变化》结构框架（待补充全文）。", "outlinePy": "Dì 24 kè jiégòu kuàngjià.", "outlineVi": "Khung dàn ý đồng bộ trong danh sách 30 bài.", "paragraphs": [{"num": "Đoạn 1", "zh": "第24课：出行方式的变化（内容已预留于30课同步目录，可按需补充）。", "py": "Dì 24 kè: 出行方式的变化", "vi": "Mục đã đồng bộ trong danh sách 30 bài."}], "vocab": [{"w": "写作", "py": "xiězuò", "hv": "Tả tác", "lvl": "HSK 4", "pos": "Động từ", "vi": "Viết lách", "ex": "坚持练习写作。"}], "compQ": ["第24课核心写作任务是什么？"], "grammar": [{"pat": "结构示例", "desc": "Đồng bộ khung ngữ pháp.", "ex": "出行方式的变化"}], "act1": ["小组活动 I（待补充）"], "act2": "小组活动 II（待补充）", "act3": "小组活动 III（待补充）", "modelEssay": {"title": "出行方式的变化", "zh": "出行方式的变化", "py": "", "vi": "Bài mẫu dự phòng."}, "cloze": [{"q": "____ 练习。", "opts": ["坚持", "放弃"], "ans": "坚持", "vi": "Kiên trì luyện tập."}]}, "v25": {"book": "II", "num": 25, "titleZh": "该不该限制使用私家车", "titlePy": "Dì 25 kè", "titleVi": "Bài 25 (đồng bộ khung 30 bài — sẵn sàng nạp chi tiết)", "focus": "600–700字", "outlineZh": "第25课《该不该限制使用私家车》结构框架（待补充全文）。", "outlinePy": "Dì 25 kè jiégòu kuàngjià.", "outlineVi": "Khung dàn ý đồng bộ trong danh sách 30 bài.", "paragraphs": [{"num": "Đoạn 1", "zh": "第25课：该不该限制使用私家车（内容已预留于30课同步目录，可按需补充）。", "py": "Dì 25 kè: 该不该限制使用私家车", "vi": "Mục đã đồng bộ trong danh sách 30 bài."}], "vocab": [{"w": "写作", "py": "xiězuò", "hv": "Tả tác", "lvl": "HSK 4", "pos": "Động từ", "vi": "Viết lách", "ex": "坚持练习写作。"}], "compQ": ["第25课核心写作任务是什么？"], "grammar": [{"pat": "结构示例", "desc": "Đồng bộ khung ngữ pháp.", "ex": "该不该限制使用私家车"}], "act1": ["小组活动 I（待补充）"], "act2": "小组活动 II（待补充）", "act3": "小组活动 III（待补充）", "modelEssay": {"title": "该不该限制使用私家车", "zh": "该不该限制使用私家车", "py": "", "vi": "Bài mẫu dự phòng."}, "cloze": [{"q": "____ 练习。", "opts": ["坚持", "放弃"], "ans": "坚持", "vi": "Kiên trì luyện tập."}]}, "v26": {"book": "II", "num": 26, "titleZh": "旅游过度开发对景点的影响", "titlePy": "Dì 26 kè", "titleVi": "Bài 26 (đồng bộ khung 30 bài — sẵn sàng nạp chi tiết)", "focus": "700–800字", "outlineZh": "第26课《旅游过度开发对景点的影响》结构框架（待补充全文）。", "outlinePy": "Dì 26 kè jiégòu kuàngjià.", "outlineVi": "Khung dàn ý đồng bộ trong danh sách 30 bài.", "paragraphs": [{"num": "Đoạn 1", "zh": "第26课：旅游过度开发对景点的影响（内容已预留于30课同步目录，可按需补充）。", "py": "Dì 26 kè: 旅游过度开发对景点的影响", "vi": "Mục đã đồng bộ trong danh sách 30 bài."}], "vocab": [{"w": "写作", "py": "xiězuò", "hv": "Tả tác", "lvl": "HSK 4", "pos": "Động từ", "vi": "Viết lách", "ex": "坚持练习写作。"}], "compQ": ["第26课核心写作任务是什么？"], "grammar": [{"pat": "结构示例", "desc": "Đồng bộ khung ngữ pháp.", "ex": "旅游过度开发对景点的影响"}], "act1": ["小组活动 I（待补充）"], "act2": "小组活动 II（待补充）", "act3": "小组活动 III（待补充）", "modelEssay": {"title": "旅游过度开发对景点的影响", "zh": "旅游过度开发对景点的影响", "py": "", "vi": "Bài mẫu dự phòng."}, "cloze": [{"q": "____ 练习。", "opts": ["坚持", "放弃"], "ans": "坚持", "vi": "Kiên trì luyện tập."}]}, "v27": {"book": "II", "num": 27, "titleZh": "《慢性的发现》读后感", "titlePy": "Dì 27 kè", "titleVi": "Bài 27 (đồng bộ khung 30 bài — sẵn sàng nạp chi tiết)", "focus": "700–800字", "outlineZh": "第27课《《慢性的发现》读后感》结构框架（待补充全文）。", "outlinePy": "Dì 27 kè jiégòu kuàngjià.", "outlineVi": "Khung dàn ý đồng bộ trong danh sách 30 bài.", "paragraphs": [{"num": "Đoạn 1", "zh": "第27课：《慢性的发现》读后感（内容已预留于30课同步目录，可按需补充）。", "py": "Dì 27 kè: 《慢性的发现》读后感", "vi": "Mục đã đồng bộ trong danh sách 30 bài."}], "vocab": [{"w": "写作", "py": "xiězuò", "hv": "Tả tác", "lvl": "HSK 4", "pos": "Động từ", "vi": "Viết lách", "ex": "坚持练习写作。"}], "compQ": ["第27课核心写作任务是什么？"], "grammar": [{"pat": "结构示例", "desc": "Đồng bộ khung ngữ pháp.", "ex": "《慢性的发现》读后感"}], "act1": ["小组活动 I（待补充）"], "act2": "小组活动 II（待补充）", "act3": "小组活动 III（待补充）", "modelEssay": {"title": "《慢性的发现》读后感", "zh": "《慢性的发现》读后感", "py": "", "vi": "Bài mẫu dự phòng."}, "cloze": [{"q": "____ 练习。", "opts": ["坚持", "放弃"], "ans": "坚持", "vi": "Kiên trì luyện tập."}]}, "v28": {"book": "II", "num": 28, "titleZh": "说说广告", "titlePy": "Dì 28 kè", "titleVi": "Bài 28 (đồng bộ khung 30 bài — sẵn sàng nạp chi tiết)", "focus": "700–800字", "outlineZh": "第28课《说说广告》结构框架（待补充全文）。", "outlinePy": "Dì 28 kè jiégòu kuàngjià.", "outlineVi": "Khung dàn ý đồng bộ trong danh sách 30 bài.", "paragraphs": [{"num": "Đoạn 1", "zh": "第28课：说说广告（内容已预留于30课同步目录，可按需补充）。", "py": "Dì 28 kè: 说说广告", "vi": "Mục đã đồng bộ trong danh sách 30 bài."}], "vocab": [{"w": "写作", "py": "xiězuò", "hv": "Tả tác", "lvl": "HSK 4", "pos": "Động từ", "vi": "Viết lách", "ex": "坚持练习写作。"}], "compQ": ["第28课核心写作任务是什么？"], "grammar": [{"pat": "结构示例", "desc": "Đồng bộ khung ngữ pháp.", "ex": "说说广告"}], "act1": ["小组活动 I（待补充）"], "act2": "小组活动 II（待补充）", "act3": "小组活动 III（待补充）", "modelEssay": {"title": "说说广告", "zh": "说说广告", "py": "", "vi": "Bài mẫu dự phòng."}, "cloze": [{"q": "____ 练习。", "opts": ["坚持", "放弃"], "ans": "坚持", "vi": "Kiên trì luyện tập."}]}, "v29": {"book": "II", "num": 29, "titleZh": "给朋友的一封信", "titlePy": "Dì 29 kè", "titleVi": "Bài 29 (đồng bộ khung 30 bài — sẵn sàng nạp chi tiết)", "focus": "700–800字", "outlineZh": "第29课《给朋友的一封信》结构框架（待补充全文）。", "outlinePy": "Dì 29 kè jiégòu kuàngjià.", "outlineVi": "Khung dàn ý đồng bộ trong danh sách 30 bài.", "paragraphs": [{"num": "Đoạn 1", "zh": "第29课：给朋友的一封信（内容已预留于30课同步目录，可按需补充）。", "py": "Dì 29 kè: 给朋友的一封信", "vi": "Mục đã đồng bộ trong danh sách 30 bài."}], "vocab": [{"w": "写作", "py": "xiězuò", "hv": "Tả tác", "lvl": "HSK 4", "pos": "Động từ", "vi": "Viết lách", "ex": "坚持练习写作。"}], "compQ": ["第29课核心写作任务是什么？"], "grammar": [{"pat": "结构示例", "desc": "Đồng bộ khung ngữ pháp.", "ex": "给朋友的一封信"}], "act1": ["小组活动 I（待补充）"], "act2": "小组活动 II（待补充）", "act3": "小组活动 III（待补充）", "modelEssay": {"title": "给朋友的一封信", "zh": "给朋友的一封信", "py": "", "vi": "Bài mẫu dự phòng."}, "cloze": [{"q": "____ 练习。", "opts": ["坚持", "放弃"], "ans": "坚持", "vi": "Kiên trì luyện tập."}]}, "v30": {"book": "II", "num": 30, "titleZh": "我最喜欢的一门课", "titlePy": "Dì 30 kè", "titleVi": "Bài 30 (đồng bộ khung 30 bài — sẵn sàng nạp chi tiết)", "focus": "700–800字", "outlineZh": "第30课《我最喜欢的一门课》结构框架（待补充全文）。", "outlinePy": "Dì 30 kè jiégòu kuàngjià.", "outlineVi": "Khung dàn ý đồng bộ trong danh sách 30 bài.", "paragraphs": [{"num": "Đoạn 1", "zh": "第30课：我最喜欢的一门课（内容已预留于30课同步目录，可按需补充）。", "py": "Dì 30 kè: 我最喜欢的一门课", "vi": "Mục đã đồng bộ trong danh sách 30 bài."}], "vocab": [{"w": "写作", "py": "xiězuò", "hv": "Tả tác", "lvl": "HSK 4", "pos": "Động từ", "vi": "Viết lách", "ex": "坚持练习写作。"}], "compQ": ["第30课核心写作任务是什么？"], "grammar": [{"pat": "结构示例", "desc": "Đồng bộ khung ngữ pháp.", "ex": "我最喜欢的一门课"}], "act1": ["小组活动 I（待补充）"], "act2": "小组活动 II（待补充）", "act3": "小组活动 III（待补充）", "modelEssay": {"title": "我最喜欢的一门课", "zh": "我最喜欢的一门课", "py": "", "vi": "Bài mẫu dự phòng."}, "cloze": [{"q": "____ 练习。", "opts": ["坚持", "放弃"], "ans": "坚持", "vi": "Kiên trì luyện tập."}]}};
+  const STORE_KEY = 'dzhy_write_30_state_v1';
+  let state = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+  if (!state.score) state.score = 0;
+  if (!state.streak) state.streak = 0;
+  if (!state.wrong) state.wrong = [];
+  if (!state.mastered) state.mastered = {};
+  if (!state.essays) state.essays = {};
+
+  let curKey = 'v1';
+  let vocabFilter = 'ALL';
+  let bfList = [], bfIdx = 0, bfShowPy = true;
+  let matchSel = null, matchErr = 0, matchSec = 0, matchTimer = null;
+
+  function saveState() {
+    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    document.getElementById('hudScore').textContent = `🏆 ${state.score} điểm`;
+    document.getElementById('hudStreak').textContent = `🔥 ${state.streak} streak`;
+  }
+
+  // Sidebar
+  const navEl = document.getElementById('navList');
+  function buildNav() {
+    navEl.innerHTML = '';
+    const g1 = document.createElement('div'); g1.className = 'nav-grp'; g1.textContent = '中级写作 (I) · Bài 1–15'; navEl.appendChild(g1);
+    for (let i = 1; i <= 15; i++) addNavBtn('v' + i);
+    const g2 = document.createElement('div'); g2.className = 'nav-grp'; g2.textContent = '中级写作 (II) · Bài 16–30'; navEl.appendChild(g2);
+    for (let i = 16; i <= 30; i++) addNavBtn('v' + i);
+  }
+  function addNavBtn(k) {
+    const d = DB[k];
+    const b = document.createElement('button');
+    b.className = 'lesson-btn' + (k === curKey ? ' active' : '');
+    b.textContent = `第${d.num}课 · ${d.titleZh}`;
+    b.onclick = () => selectLesson(k);
+    navEl.appendChild(b);
+  }
+
+  function selectLesson(k) {
+    stopSpeech();
+    curKey = k;
+    vocabFilter = 'ALL';
+    buildNav();
+    renderAll();
+  }
+
+  function toggleLayer(type) {
+    const root = document.getElementById('appRoot');
+    root.classList.toggle('hide-' + type);
+    document.getElementById(type === 'py' ? 'btnPy' : 'btnVi').classList.toggle('on');
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.onclick = () => {
+      stopSpeech();
+      document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.t).classList.add('active');
+    };
+  });
+
+  // Native Putonghua TTS (excludes HK/TW/Cantonese/Minnan)
+  function getVoicesCN() {
+    if (!('speechSynthesis' in window)) return [];
+    const bad = ['hk','tw','mo','yue','canton','taiwan','hong kong','hakka','hokkien','minnan'];
+    return (speechSynthesis.getVoices() || []).filter(v => {
+      const l = (v.lang || '').toLowerCase(), n = (v.name || '').toLowerCase();
+      if (bad.some(b => l.includes(b) || n.includes(b))) return false;
+      return l === 'zh-cn' || l === 'cmn-hans-cn' || l.startsWith('zh-hans');
+    });
+  }
+  function loadVoices() {
+    const sel = document.getElementById('voiceSel');
+    const list = getVoicesCN();
+    if (!list.length) return;
+    sel.innerHTML = list.map(v => `<option value="${v.name}">${v.name}</option>`).join('');
+  }
+  if ('speechSynthesis' in window) { speechSynthesis.onvoiceschanged = loadVoices; setTimeout(loadVoices, 250); }
+  function stopSpeech() { if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+  function speak(txt, onEnd) {
+    if (!('speechSynthesis' in window)) return;
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = 'zh-CN'; u.rate = 0.92;
+    const list = getVoicesCN(), chosen = document.getElementById('voiceSel').value;
+    const v = list.find(x => x.name === chosen) || list[0];
+    if (v) u.voice = v;
+    if (onEnd) u.onend = onEnd;
+    speechSynthesis.speak(u);
+  }
+  function readFullEssay() {
+    stopSpeech();
+    const list = DB[curKey].paragraphs.map(p => p.zh);
+    let idx = 0;
+    const step = () => { if (idx >= list.length) return; speak(list[idx++], step); };
+    step();
+  }
+
+  function renderAll() {
+    const d = DB[curKey];
+    document.getElementById('hero').innerHTML = `
+      <div class="pill" style="display:inline-block;margin-bottom:8px;">发展汉语 · 中级写作 (${d.book}) · ${d.focus}</div>
+      <div class="zh">${d.titleZh}</div>
+      <div class="py">${d.titlePy}</div>
+      <div class="vi">${d.titleVi}</div>
+    `;
+
+    // 1. Bài khóa
+    document.getElementById('p1').innerHTML = d.paragraphs.map(p => `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span class="pill">${p.num}</span>
+          <button class="btn" onclick="stopSpeech();speak('${p.zh.replace(/'/g,"\'")}')">🔊 Nghe đoạn</button>
+        </div>
+        <div class="zh">${p.zh}</div>
+        <div class="py">${p.py}</div>
+        <div class="vi">${p.vi}</div>
+      </div>
+    `).join('');
+
+    // 2. Từ vựng
+    renderVocabTab();
+
+    // 3. Phân tích & Ngữ pháp
+    document.getElementById('p3').innerHTML = `
+      <div class="card">
+        <h3 style="margin-bottom:8px;">1) Đọc hiểu 10 câu hỏi</h3>
+        ${d.compQ.map((q,i)=>`<div class="vi" style="padding:4px 0;">${i+1}. ${q}</div>`).join('')}
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:8px;">2) Sơ đồ 写作思路</h3>
+        <div class="zh">${d.outlineZh}</div>
+        <div class="py">${d.outlinePy}</div>
+        <div class="vi">${d.outlineVi}</div>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:8px;">3) Cấu trúc ngữ pháp trọng tâm</h3>
+        <table><thead><tr><th>Cấu trúc</th><th>Cách dùng</th><th>Ví dụ</th></tr></thead><tbody>
+          ${d.grammar.map(g=>`<tr><td class="zh" style="font-size:15pt;">${g.pat}</td><td class="vi">${g.desc}</td><td class="zh" style="font-size:15pt;">${g.ex}</td></tr>`).join('')}
+        </tbody></table>
+      </div>
+    `;
+
+    // 4. Thực hành viết
+    document.getElementById('p4').innerHTML = `
+      <div class="card"><h3>小组活动 I (1–6)</h3>${d.act1.map(x=>`<div class="vi" style="padding:5px 0;">${x}</div>`).join('')}</div>
+      <div class="card"><h3>小组活动 II</h3><div class="ans-yellow vi">${d.act2}</div></div>
+      <div class="card"><h3>小组活动 III (Bài mẫu ngắn)</h3><div class="zh">${d.act3}</div></div>
+    `;
+
+    // 5. Bài văn mẫu
+    const m = d.modelEssay;
+    document.getElementById('p5').innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div class="zh">${m.title}</div>
+          <button class="btn btn-red" onclick="stopSpeech();speak('${m.zh.replace(/'/g,"\'")}')">🔊 Nghe cả bài</button>
+        </div>
+        <div class="zh" style="white-space:pre-line;">${m.zh}</div>
+        <div class="py" style="margin-top:10px;">${m.py}</div>
+        <div class="vi" style="margin-top:8px;">${m.vi}</div>
+      </div>
+    `;
+
+    // 6. Games & Bestflash
+    renderGamesTab();
+
+    // 7. Luyện viết cá nhân
+    const saved = state.essays[curKey] || '';
+    document.getElementById('p7').innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h3>我的作品 (Tự động lưu localStorage)</h3>
+          <span class="pill" id="cntChars">Số chữ: ${saved.replace(/\s/g,'').length}</span>
+        </div>
+        <textarea class="essay-ta" id="taEssay" oninput="onEssayInput()">${saved}</textarea>
+      </div>
+    `;
+  }
+
+  function onEssayInput() {
+    const v = document.getElementById('taEssay').value;
+    state.essays[curKey] = v;
+    saveState();
+    document.getElementById('cntChars').textContent = 'Số chữ: ' + v.replace(/\s/g,'').length;
+  }
+
+  function renderVocabTab() {
+    const d = DB[curKey];
+    const lvls = ['ALL','HSK 4','HSK 5','HSK 6','Mở rộng'];
+    const rows = vocabFilter === 'ALL' ? d.vocab : d.vocab.filter(x => x.lvl === vocabFilter);
+    document.getElementById('p2').innerHTML = `
+      <div class="card">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          ${lvls.map(l=>`<button class="btn ${vocabFilter===l?'on':''}" onclick="vocabFilter='${l}';renderVocabTab();">${l==='ALL'?'Tất cả':l}</button>`).join('')}
+        </div>
+        <table>
+          <thead><tr><th>Từ vựng</th><th>Pinyin</th><th>Hán Việt</th><th>Cấp độ</th><th>Loại từ</th><th>Nghĩa tiếng Việt</th><th>Nghe</th></tr></thead>
+          <tbody>
+            ${rows.map(v=>`<tr>
+              <td class="zh">${v.w}</td>
+              <td class="py">${v.py}</td>
+              <td class="vi">${v.hv}</td>
+              <td class="vi">${v.lvl}</td>
+              <td class="vi">${v.pos}</td>
+              <td class="vi">${v.vi}</td>
+              <td><button class="btn" onclick="stopSpeech();speak('${v.w}')">🔊</button></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderGamesTab() {
+    const d = DB[curKey];
+    bfList = [...d.vocab]; bfIdx = 0;
+    const q0 = d.vocab[0];
+    const opts = [...d.vocab].sort(()=>Math.random()-0.5).slice(0,4);
+    if (!opts.some(x=>x.w===q0.w)) opts[0] = q0;
+    const cl = d.cloze[0];
+
+    document.getElementById('p6').innerHTML = `
+      <div class="card">
+        <h3>A. Thẻ Bestflash 3D chữ đỏ (không in đậm)</h3>
+        <div class="bf-wrap">
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn" onclick="bfShowPy=!bfShowPy;renderBf()">👁 Hiện/Ẩn Pinyin</button>
+            <button class="btn" onclick="bfList.sort(()=>Math.random()-0.5);bfIdx=0;renderBf()">🔀 Xáo trộn</button>
+          </div>
+          <div class="bf-scene" onclick="document.getElementById('bfCard').classList.toggle('flipped')">
+            <div class="bf-card" id="bfCard">
+              <div class="bf-face" id="bfFront"></div>
+              <div class="bf-face bf-back" id="bfBack"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button class="btn" onclick="bfIdx=(bfIdx-1+bfList.length)%bfList.length;renderBf()">⬅️ Trước</button>
+            <button class="btn" onclick="markBf('review')">🔁 Cần ôn</button>
+            <button class="btn" onclick="markBf('know')">✅ Đã thuộc</button>
+            <button class="btn" onclick="bfIdx=(bfIdx+1)%bfList.length;renderBf()">Sau ➡️</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>B. Trắc nghiệm từ vựng</h3>
+        <div style="display:flex;align-items:center;gap:10px;margin:8px 0;">
+          <span class="zh">${q0.w}</span>
+          <button class="btn" onclick="stopSpeech();speak('${q0.w}')">🔊</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
+          ${opts.map(o=>`<button class="btn vi" onclick="checkQuizAns('${q0.w}','${q0.vi}','${o.vi}',this)">${o.vi}</button>`).join('')}
+        </div>
+        <div id="quizFb" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="card">
+        <h3>C. Điền từ ngữ pháp</h3>
+        <div class="zh">${cl.q}</div>
+        <div class="vi" style="margin:6px 0;">Gợi ý: ${cl.vi}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${cl.opts.map(o=>`<button class="btn zh" style="font-size:15pt;" onclick="checkClozeAns('${cl.ans}','${o}',this)">${o}</button>`).join('')}
+        </div>
+        <div id="clozeFb" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3>D. Nối cặp thẻ (tối đa 6 cặp)</h3>
+          <span class="pill" id="matchMeta">⏱ 0s · ❌ 0</span>
+        </div>
+        <div class="match-grid" id="matchGrid"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3>E. Kho ôn tập câu sai (${state.wrong.length})</h3>
+          <button class="btn" onclick="state.wrong=[];saveState();renderGamesTab();">🗑 Xóa tất cả</button>
+        </div>
+        <div style="margin-top:8px;">
+          ${state.wrong.length ? state.wrong.map(w=>`<div class="ans-yellow vi" style="margin-bottom:6px;">${w}</div>`).join('') : '<div class="vi">Chưa có câu sai nào.</div>'}
+        </div>
+      </div>
+    `;
+    renderBf();
+    renderMatch();
+  }
+
+  function renderBf() {
+    const v = bfList[bfIdx]; if (!v) return;
+    document.getElementById('bfCard').classList.remove('flipped');
+    document.getElementById('bfFront').innerHTML = `
+      <div class="zh" style="font-size:30pt;">${v.w}</div>
+      ${bfShowPy ? `<div class="py">${v.py}</div>` : ''}
+      <button class="btn" style="margin-top:10px;" onclick="event.stopPropagation();stopSpeech();speak('${v.w}')">🔊 Nghe</button>
+    `;
+    document.getElementById('bfBack').innerHTML = `
+      <div class="zh">${v.w} · <span class="vi">${v.hv} · ${v.pos} · ${v.lvl}</span></div>
+      <div class="vi" style="font-size:17pt;font-weight:700;">${v.vi}</div>
+      <div class="ans-yellow zh" style="font-size:15pt;width:100%;">${v.ex}</div>
+    `;
+  }
+  function markBf(st) {
+    state.mastered[curKey + ':' + bfList[bfIdx].w] = st;
+    saveState();
+    bfIdx = (bfIdx + 1) % bfList.length;
+    renderBf();
+  }
+  function checkQuizAns(w, right, pick, btn) {
+    if (pick === right) {
+      state.score += 10; state.streak += 1; saveState();
+      document.getElementById('quizFb').innerHTML = `<div class="ans-yellow vi">✅ Chính xác! ${w} = ${right}</div>`;
+    } else {
+      state.streak = 0;
+      state.wrong.push(`Trắc nghiệm: ${w} → Đáp án đúng: ${right}`);
+      saveState();
+      document.getElementById('quizFb').innerHTML = `<div class="ans-yellow vi">❌ Chưa đúng. Đáp án: ${right}</div>`;
+    }
+  }
+  function checkClozeAns(right, pick, btn) {
+    if (pick === right) {
+      state.score += 10; state.streak += 1; saveState();
+      document.getElementById('clozeFb').innerHTML = `<div class="ans-yellow vi">✅ Đúng: ${right}</div>`;
+    } else {
+      state.streak = 0;
+      state.wrong.push(`Ngữ pháp (${curKey}): Đáp án đúng là ${right}`);
+      saveState();
+      document.getElementById('clozeFb').innerHTML = `<div class="ans-yellow vi">❌ Sai. Đáp án: ${right}</div>`;
+    }
+  }
+  function renderMatch() {
+    clearInterval(matchTimer); matchSec = 0; matchErr = 0; matchSel = null;
+    const pairs = DB[curKey].vocab.slice(0, 6);
+    const items = [];
+    pairs.forEach((p, idx) => {
+      items.push({ id: idx, t: 'zh', txt: p.w });
+      items.push({ id: idx, t: 'vi', txt: p.vi });
+    });
+    items.sort(() => Math.random() - 0.5);
+    const g = document.getElementById('matchGrid'); g.innerHTML = '';
+    items.forEach(it => {
+      const b = document.createElement('button');
+      b.className = 'match-btn ' + (it.t === 'zh' ? 'zh' : 'vi');
+      b.style.fontSize = it.t === 'zh' ? '16pt' : '13pt';
+      b.textContent = it.txt;
+      b.onclick = () => {
+        if (b.classList.contains('ok')) return;
+        if (!matchSel) { matchSel = { b, it }; b.classList.add('sel'); return; }
+        if (matchSel.b === b) return;
+        if (matchSel.it.id === it.id && matchSel.it.t !== it.t) {
+          matchSel.b.classList.remove('sel'); matchSel.b.classList.add('ok'); b.classList.add('ok');
+          matchSel = null; state.score += 5; saveState();
+        } else {
+          matchErr++; b.classList.add('bad'); matchSel.b.classList.add('bad');
+          const prev = matchSel.b;
+          setTimeout(() => { b.classList.remove('bad','sel'); prev.classList.remove('bad','sel'); }, 450);
+          matchSel = null;
+        }
+        document.getElementById('matchMeta').textContent = `⏱ ${matchSec}s · ❌ ${matchErr}`;
+      };
+      g.appendChild(b);
+    });
+    matchTimer = setInterval(() => {
+      matchSec++;
+      const el = document.getElementById('matchMeta');
+      if (el) el.textContent = `⏱ ${matchSec}s · ❌ ${matchErr}`;
+    }, 1000);
+  }
+
+  buildNav();
+  saveState();
+  renderAll();
+</script>
+</body>
+</html>
